@@ -1,0 +1,27 @@
+MY.TEACHER — TESTE EM DOIS CELULARES PELO VERCEL
+
+ANTES:
+1. No Supabase, abra SQL Editor.
+2. Cole e execute todo o arquivo supabase-schema.sql.
+3. Confirme que Authentication > Providers > Anonymous Sign-Ins está ativado.
+
+PUBLICAR SEM GITHUB:
+1. Entre em vercel.com e faça login.
+2. Clique em Add New > Project.
+3. Procure a opção para importar/upload de projeto local, se disponível.
+
+PUBLICAR COM GITHUB (mais confiável):
+1. Crie um repositório vazio no GitHub.
+2. Envie index.html, app.js, styles.css e vercel.json.
+3. No Vercel: Add New > Project > importe o repositório.
+4. Framework Preset: Other.
+5. Build Command: deixe vazio.
+6. Output Directory: deixe vazio.
+7. Clique em Deploy.
+
+TESTE:
+1. Abra o link Vercel em dois celulares.
+2. Digite nomes diferentes.
+3. Escolha a mesma Academy.
+4. Em um celular, crie uma sala.
+5. Ela deve aparecer no segundo celular; entre e troque mensagens.
