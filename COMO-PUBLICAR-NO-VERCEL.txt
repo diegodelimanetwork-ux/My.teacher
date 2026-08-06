@@ -25,3 +25,9 @@ TESTE:
 3. Escolha a mesma Academy.
 4. Em um celular, crie uma sala.
 5. Ela deve aparecer no segundo celular; entre e troque mensagens.
+
+
+ATUALIZAÇÃO v1.1
+Substitua os arquivos app.js e styles.css no GitHub pelos arquivos desta versão.
+Depois o Vercel fará um novo deploy automaticamente.
+O botão Criar sala agora espera a autenticação e mostra o erro exato na tela.

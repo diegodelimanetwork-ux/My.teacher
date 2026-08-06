@@ -38,6 +38,7 @@ function App() {
   const [level, setLevel] = useState('all')
   const [englishOnly, setEnglishOnly] = useState(false)
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const me = session?.user
   const academyInfo = useMemo(() => academies.find(a => a.id === academy), [academy])
@@ -45,13 +46,15 @@ function App() {
   useEffect(() => {
     let mounted = true
     ;(async () => {
-      const { data: { session: existing } } = await supabase.auth.getSession()
+      setStatus('Conectando ao Supabase...')
+      const { data: { session: existing }, error: sessionError } = await supabase.auth.getSession()
+      if (sessionError) throw sessionError
       if (existing) {
-        if (mounted) setSession(existing)
+        if (mounted) { setSession(existing); setStatus('Online e autenticado') }
       } else {
         const { data, error } = await supabase.auth.signInAnonymously()
-        if (error) setStatus(`Erro: ${error.message}`)
-        else if (mounted) setSession(data.session)
+        if (error) setStatus(`Erro de login: ${error.message}`)
+        else if (mounted) { setSession(data.session); setStatus('Online e autenticado') }
       }
     })()
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession))
@@ -100,18 +103,57 @@ function App() {
 
   async function createRoom(event) {
     event.preventDefault()
-    if (!roomName.trim() || !me) return
-    const today = new Date(); today.setHours(0, 0, 0, 0)
-    const { count } = await supabase.from('rooms').select('*', { count: 'exact', head: true })
-      .eq('host_id', me.id).gte('created_at', today.toISOString())
-    if ((count || 0) >= 2) return alert('Limite de duas salas por dia atingido.')
-    const { error } = await supabase.from('rooms').insert({
-      academy, name: roomName.trim(), level, capacity: Number(capacity),
-      english_only: englishOnly, host_id: me.id, host_name: name,
-      expires_at: new Date(Date.now() + Number(duration) * 60000).toISOString()
-    })
-    if (error) alert(error.message)
-    else { setRoomName(''); await loadRooms() }
+    const cleanName = roomName.trim()
+    if (!cleanName) {
+      setStatus('Digite um nome para a sala.')
+      return
+    }
+    if (!me) {
+      setStatus('A autenticação ainda não terminou. Aguarde alguns segundos e tente novamente.')
+      return
+    }
+
+    setBusy(true)
+    setStatus('Criando sala...')
+    try {
+      const today = new Date()
+      today.setHours(0, 0, 0, 0)
+
+      const { count, error: countError } = await supabase
+        .from('rooms')
+        .select('*', { count: 'exact', head: true })
+        .eq('host_id', me.id)
+        .gte('created_at', today.toISOString())
+
+      if (countError) throw countError
+      if ((count || 0) >= 2) {
+        setStatus('Limite de duas salas por dia atingido.')
+        return
+      }
+
+      const payload = {
+        academy,
+        name: cleanName,
+        level,
+        capacity: Number(capacity),
+        english_only: englishOnly,
+        host_id: me.id,
+        host_name: name.trim(),
+        expires_at: new Date(Date.now() + Number(duration) * 60000).toISOString()
+      }
+
+      const { error } = await supabase.from('rooms').insert(payload)
+      if (error) throw error
+
+      setRoomName('')
+      setStatus('Sala criada com sucesso.')
+      await loadRooms()
+    } catch (error) {
+      console.error('Erro ao criar sala:', error)
+      setStatus(`Não foi possível criar a sala: ${error.message || error}`)
+    } finally {
+      setBusy(false)
+    }
   }
 
   async function sendMessage(event) {
@@ -176,8 +218,10 @@ function App() {
         h('select', { value: capacity, onChange: e => setCapacity(e.target.value) }, h('option', { value: '2' }, '2 pessoas'), h('option', { value: '4' }, '4 pessoas'), h('option', { value: '8' }, '8 pessoas')),
         h('select', { value: duration, onChange: e => setDuration(e.target.value) }, h('option', { value: '30' }, '30 minutos'), h('option', { value: '60' }, '1 hora'), h('option', { value: '1440' }, '24 horas')),
         h('label', { className: 'check' }, h('input', { type: 'checkbox', checked: englishOnly, onChange: e => setEnglishOnly(e.target.checked) }), ' English only'),
-        h('button', null, 'Criar sala')
-      )),
+        h('button', { disabled: busy || !me }, busy ? 'Criando...' : !me ? 'Conectando...' : 'Criar sala')
+      ),
+      h('p', { className: status.startsWith('Não foi possível') || status.startsWith('Erro') ? 'errorText' : 'statusText' }, status)
+    ),
     h('section', { className: 'card' }, h('h2', null, 'Salas disponíveis'),
       h('div', { className: 'rooms' },
         rooms.length === 0 && h('p', null, 'Nenhuma sala criada nesta Academy.'),
