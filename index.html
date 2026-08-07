@@ -1,14 +1,1222 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <title>my.teacher — Conversation Rooms</title>
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>my.teacher Beta 1.0 — Sua nova forma de aprender inglês</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172033;background:#f4f6fb;--ink:#172033;--muted:#687287;--card:#fff;--line:#dfe4ee;--accent:#5567d8;--accent2:#3947a8;--soft:#eef0ff;--ok:#167c52;--warn:#a85c13}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f6f7fc,#edf1f7);min-height:100vh}.shell{width:min(820px,100%);margin:auto;padding:18px}.top{display:flex;gap:12px;align-items:center;margin-bottom:18px}.logo{width:44px;height:44px;border-radius:14px;background:#111827;color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px}.top strong{display:block;font-size:18px}.top small{color:var(--muted)}.reset{margin-left:auto;border:0;background:transparent;color:var(--accent2);font-weight:700;cursor:pointer}.teacher{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 42px rgba(30,42,80,.08)}.head{display:flex;align-items:center;gap:14px;margin-bottom:16px}.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#7d8cff,#4353c3);display:grid;place-items:center;color:white;font-size:28px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);font-weight:800}.head h1{font-size:24px;margin:3px 0}.voice-toggle{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:700}.progress-row{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}.track{height:8px;background:#e7eaf1;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#6072e9,#8c6ee7);width:0;transition:.35s}.message{margin-top:20px;background:#f7f8fc;border-radius:18px;padding:18px;font-size:20px;line-height:1.5;min-height:104px}.helper{font-size:13px;color:var(--muted);margin-top:9px}.answers{display:flex;gap:10px;margin-top:16px}.answers input{flex:1;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px}.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:800;cursor:pointer}.primary{background:var(--accent);color:#fff}.primary:hover{background:var(--accent2)}.secondary{background:var(--soft);color:var(--accent2)}.wide{width:100%;margin-top:12px}.status{min-height:22px;color:var(--muted);font-size:13px;margin:11px 2px 0}.chat{margin-top:14px;display:grid;gap:8px}.bubble{padding:11px 13px;border-radius:14px;max-width:88%;line-height:1.4}.student{margin-left:auto;background:#e8ebff}.teacher-bubble{background:#f0f2f6}.summary{background:#edf9f3;border:1px solid #b9e5cf;border-radius:16px;padding:16px;margin-top:15px}.summary strong{color:var(--ok)}.review{margin-top:18px;border-top:1px solid var(--line);padding-top:17px}.review h2{margin:0 0 5px}.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.review label{font-size:13px;font-weight:700}.review select,.review textarea{width:100%;margin-top:5px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff}.review textarea{min-height:70px;resize:vertical}.result{margin-top:12px;padding:13px;border-radius:12px;background:#f5f6fa}.hidden{display:none!important}.mode{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.mode button{font-size:12px;padding:8px 10px;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer}.mode button.active{background:var(--soft);border-color:#aeb7ff;color:var(--accent2);font-weight:800}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 16px 42px rgba(30,42,80,.08)}.auth-card h1{margin:0 0 6px;font-size:26px}.auth-card p{color:var(--muted);margin:0 0 18px}.auth-grid{display:grid;gap:12px}.auth-grid label{font-size:13px;font-weight:800;color:var(--ink)}.auth-grid input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:13px;padding:13px;font-size:16px}.auth-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}.auth-link{border:0;background:transparent;color:var(--accent2);font-weight:800;cursor:pointer;padding:4px}.auth-error{min-height:22px;color:#b42318;font-size:13px;margin-top:8px}.terms{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:500!important}.terms input{width:auto;margin-top:2px}.user-chip{margin-left:auto;background:var(--soft);color:var(--accent2);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800}.logout{border:0;background:transparent;color:#b42318;font-weight:800;cursor:pointer}.auth-note{background:#fff8e8;border:1px solid #f3d89b;padding:11px;border-radius:12px;font-size:12px;color:#7a4b00;margin-top:13px}
+.academy-view{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 16px 42px rgba(30,42,80,.08)}.academy-view h1{margin:0 0 7px;font-size:28px;letter-spacing:-.035em}.academy-view>p{margin:0 0 20px;color:var(--muted)}.academy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.academy-card{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fff;text-align:left;position:relative;min-height:126px}.academy-card.available{cursor:pointer;border-color:#9db6ff;background:linear-gradient(145deg,#f8fbff,#fff)}.academy-card.available:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(29,78,216,.10)}.academy-card.disabled{opacity:.55;cursor:not-allowed}.academy-icon{font-size:25px;margin-bottom:10px}.academy-card strong{display:block;font-size:17px}.academy-card small{display:block;color:var(--muted);margin-top:5px;line-height:1.35}.academy-badge{position:absolute;right:12px;top:12px;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800;background:#eef3ff;color:var(--brand-blue)}.academy-card.disabled .academy-badge{background:#f2f3f6;color:#7b8495}.academy-note{margin-top:15px;padding:12px 14px;border-radius:13px;background:#f7f8fc;color:var(--muted);font-size:13px}.level-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.level-option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}.level-option small{display:block;color:var(--muted);font-weight:500;margin-top:3px}.level-option.active{border-color:var(--brand-blue);background:#eef4ff;color:var(--brand-blue-dark)}.level-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 10px;background:#eef4ff;color:var(--brand-blue-dark);font-size:12px;font-weight:800;margin-top:9px}
+
+@media(max-width:620px){.academy-grid{grid-template-columns:1fr}.level-selector{grid-template-columns:1fr}.shell{padding:10px}.teacher{padding:15px;border-radius:17px}.head h1{font-size:20px}.avatar{width:48px;height:48px}.message{font-size:18px}.answers{flex-wrap:wrap}.answers input{width:100%;flex-basis:100%}.answers .btn{flex:1}.review-grid{grid-template-columns:1fr}.voice-toggle{font-size:12px;padding:8px}}
+
+/* Identidade oficial my.teacher */
+:root{--brand-blue:#1d4ed8;--brand-blue-dark:#173ea5;--brand-red:#ef3340;--brand-red-dark:#c91f2b;--brand-cream:#fbfcff}
+.brand-lockup{display:flex;align-items:center;gap:11px}.brand-mark{width:48px;height:48px;display:block;flex:0 0 auto;filter:drop-shadow(0 7px 14px rgba(29,78,216,.16))}.brand-name{font-size:20px;font-weight:850;letter-spacing:-.045em;line-height:1}.brand-name .my{color:var(--brand-blue)}.brand-name .teacher-word{color:var(--brand-red)}.brand-subtitle{display:block;color:var(--muted);font-size:12px;margin-top:4px}.top{min-height:54px}.top .brand-lockup{min-width:205px}
+.splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 36%,#fff 0,#f7f9ff 43%,#edf3ff 100%);transition:opacity .65s ease,visibility .65s ease}.splash.is-leaving{opacity:0;visibility:hidden}.splash-inner{text-align:center;padding:32px;animation:splash-rise .75s cubic-bezier(.2,.8,.2,1) both}.splash .brand-mark{width:104px;height:104px;margin:0 auto 22px;filter:drop-shadow(0 18px 30px rgba(29,78,216,.2))}.splash .brand-name{font-size:44px}.splash-tagline{margin:15px 0 0;color:#475569;font-size:18px;font-weight:600;letter-spacing:-.015em}.splash-line{width:64px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--brand-blue),var(--brand-red));margin:22px auto 0;animation:brand-pulse 1.6s ease-in-out infinite}
+.logo{display:none}.auth-card{position:relative;overflow:hidden}.auth-card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--brand-blue),var(--brand-red))}.auth-card h1{letter-spacing:-.035em}.primary{background:linear-gradient(135deg,var(--brand-blue),#385fe0)}.primary:hover{background:linear-gradient(135deg,var(--brand-blue-dark),#294cc6)}.eyebrow{color:var(--brand-blue)}.avatar{background:linear-gradient(145deg,var(--brand-blue),var(--brand-red))}.fill{background:linear-gradient(90deg,var(--brand-blue),var(--brand-red))}.voice-toggle{color:var(--brand-blue-dark)}
+@keyframes splash-rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes brand-pulse{0%,100%{transform:scaleX(.7);opacity:.55}50%{transform:scaleX(1);opacity:1}}@keyframes teacher-speaking{0%,100%{transform:scale(1);filter:drop-shadow(0 7px 14px rgba(29,78,216,.16))}50%{transform:scale(1.045);filter:drop-shadow(0 9px 20px rgba(239,51,64,.24))}}.brand-mark.is-speaking{animation:teacher-speaking 1.15s ease-in-out infinite;transform-origin:center}
+@media(max-width:620px){.splash .brand-mark{width:88px;height:88px}.splash .brand-name{font-size:37px}.splash-tagline{font-size:16px}.top .brand-lockup{min-width:auto}.brand-subtitle{display:none}.brand-mark{width:42px;height:42px}.brand-name{font-size:18px}}
+
+
+.current-task{
+  position:sticky;top:8px;z-index:6;background:#fff;
+  border:2px solid var(--brand-blue);border-radius:16px;
+  padding:14px 16px;margin:14px 0 10px;
+  box-shadow:0 10px 24px rgba(29,78,216,.12);
+}
+.current-task small{
+  display:block;color:var(--brand-blue-dark);font-size:11px;
+  font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;
+}
+.current-task strong{display:block;font-size:17px;line-height:1.35;color:var(--ink)}
+.chat{
+  max-height:220px;overflow-y:auto;padding-right:4px;
+  scroll-behavior:smooth;overscroll-behavior:contain;
+}
+@media(max-width:620px){
+  .current-task{top:6px;padding:12px 13px}
+  .current-task strong{font-size:16px}
+  .chat{max-height:180px}
+}
+
+
+.role-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.role-option{border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;text-align:left;cursor:pointer}
+.role-option.active{border-color:var(--brand-blue);background:#eef4ff;box-shadow:0 6px 18px rgba(29,78,216,.08)}
+.role-option strong{display:block}.role-option small{color:var(--muted);display:block;margin-top:3px}
+.supervisor-view{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 42px rgba(30,42,80,.08)}
+.supervisor-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.supervisor-code{background:#eef4ff;color:var(--brand-blue-dark);border:1px dashed #8cabff;border-radius:13px;padding:11px 13px;font-weight:900;letter-spacing:.08em}
+.supervisor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.student-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fff}
+.student-card h3{margin:0 0 5px;font-size:17px}.student-card p{margin:4px 0;color:var(--muted);font-size:13px}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}.metric{background:#f6f8fc;border-radius:10px;padding:8px;text-align:center}.metric strong{display:block;color:var(--ink)}.metric small{color:var(--muted);font-size:10px}
+.status-pill{display:inline-flex;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800}.status-active{background:#e9f8ef;color:#167c52}.status-watch{background:#fff4e5;color:#a85c13}.status-inactive{background:#f2f3f6;color:#687287}
+.link-box{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}.link-box input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:6px}
+.supervisor-empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;margin-top:18px}
+@media(max-width:620px){.role-picker,.supervisor-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr 1fr 1fr}}
+
+
+/* Refinamento visual do painel do supervisor */
+.score-ring > div{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.score-ring strong{
+  display:block;
+  font-size:28px;
+  line-height:1;
+  letter-spacing:-.03em;
+}
+.score-ring small{
+  display:block;
+  margin:0;
+  font-size:12px;
+  line-height:1.2;
+  color:var(--muted);
+}
+.metric-grid{
+  gap:14px;
+}
+.metric-card{
+  min-height:88px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px;
+}
+.metric-card small{
+  display:block;
+  margin:0;
+  line-height:1.3;
+}
+.metric-card strong{
+  display:block;
+  font-size:22px;
+  line-height:1;
+  letter-spacing:-.02em;
+}
+.student-card p{
+  margin:8px 0;
+}
+
+
+.community-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.community-nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-weight:800;cursor:pointer}
+.community-nav button.active{background:var(--soft);color:var(--brand-blue-dark);border-color:#9db6ff}
+.community-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+.community-panel h2{margin:0 0 6px}
+.community-list{display:grid;gap:10px;margin-top:14px}
+.post-card,.room-card,.message-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}
+.post-meta,.message-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+.post-actions,.message-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.post-actions button,.message-actions button{border:0;background:#f3f5fa;border-radius:999px;padding:7px 10px;font-size:12px;cursor:pointer}
+.community-form{display:grid;gap:10px;margin-top:14px}
+.community-form input,.community-form textarea,.community-form select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+.community-form textarea{min-height:84px;resize:vertical}
+.safety-note{background:#fff8e8;border:1px solid #f3d89b;border-radius:12px;padding:11px;font-size:12px;color:#7a4b00;margin-top:12px}
+.online-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;background:#edf9f3;color:#167c52;font-size:11px;font-weight:800}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.community-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.blocked{opacity:.5;filter:grayscale(.3)}
+
+
+.comment-thread{margin-top:12px;padding-left:14px;border-left:3px solid #e8ecf6;display:grid;gap:8px}
+.comment-card{background:#f8f9fd;border:1px solid var(--line);border-radius:12px;padding:10px}
+.comment-card.reply{margin-left:18px;background:#fff}
+.comment-card.replica{margin-left:36px;background:#fbfcff}
+.comment-body{line-height:1.45}
+.comment-form{display:grid;gap:8px;margin-top:10px}
+.comment-form textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;font:inherit}
+.reply-toggle{font-weight:800}
+.thread-count{font-size:12px;color:var(--muted);margin-top:6px}
+
+
+.create-room-card{border:1px dashed #9db6ff;background:#f8fbff;border-radius:14px;padding:14px;margin:12px 0}
+.room-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.room-meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.room-tag{font-size:11px;font-weight:800;border-radius:999px;padding:5px 8px;background:#eef4ff;color:var(--brand-blue-dark)}
+.room-expiry{font-size:11px;color:var(--muted)}
+.host-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.host-actions button{border:0;border-radius:999px;padding:7px 10px;font-size:12px;cursor:pointer}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="./app.js"></script>
-</body>
-</html>
+<section id="brandSplash" class="splash" aria-label="Abertura my.teacher"><div class="splash-inner"><svg class="brand-mark" viewBox="0 0 96 96" role="img" aria-label="Símbolo MY em balão de conversa, M azul e Y vermelho"><defs><linearGradient id="speechBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="0.58" stop-color="#1d4ed8"/><stop offset="1" stop-color="#ef3340"/></linearGradient></defs><rect x="8" y="12" width="80" height="61" rx="22" fill="#ffffff" stroke="url(#speechBorder)" stroke-width="6"/><path d="M29 72L16 85L20 65" fill="#ffffff" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 58V30L38 47L51 30V58" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 30L65 44L75 30M65 44V58" fill="none" stroke="#ef3340" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="brand-name"><span class="my">my.</span><span class="teacher-word">teacher</span></div><p class="splash-tagline">Sua nova forma de aprender inglês</p><div class="splash-line"></div></div></section>
+<script>
+window.__myTeacherSplashFailsafe=setTimeout(function(){
+ const splash=document.getElementById('brandSplash');
+ if(splash){splash.classList.add('is-leaving');setTimeout(()=>splash.remove(),700)}
+},9000);
+window.addEventListener('error',function(event){
+ const splash=document.getElementById('brandSplash');
+ if(splash){splash.remove()}
+ console.error('my.teacher startup error:',event.error||event.message);
+});
+</script>
+<main class="shell">
+<header class="top"><div class="brand-lockup"><svg class="brand-mark" viewBox="0 0 96 96" role="img" aria-label="Símbolo MY em balão de conversa, M azul e Y vermelho"><defs><linearGradient id="speechBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="0.58" stop-color="#1d4ed8"/><stop offset="1" stop-color="#ef3340"/></linearGradient></defs><rect x="8" y="12" width="80" height="61" rx="22" fill="#ffffff" stroke="url(#speechBorder)" stroke-width="6"/><path d="M29 72L16 85L20 65" fill="#ffffff" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 58V30L38 47L51 30V58" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 30L65 44L75 30M65 44V58" fill="none" stroke="#ef3340" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="brand-name"><span class="my">my.</span><span class="teacher-word">teacher</span></div><span class="brand-subtitle">Sua nova forma de aprender inglês</span></div></div><span id="userChip" class="user-chip hidden"></span><button id="logout" class="logout hidden">Sair</button><button id="communityBtn" class="reset hidden">Comunidade</button><button id="changeAcademy" class="reset hidden">Trocar Academy</button><button id="reset" class="reset hidden">Recomeçar</button></header>
+<section id="auth" class="auth-card">
+  <div id="authWelcome">
+    <h1>Bem-vindo ao <span style="color:#1d4ed8">my.</span><span style="color:#ef3340">teacher</span></h1>
+    <p>Sua nova forma de aprender inglês começa aqui. Crie sua conta para acompanhar cada conquista.</p>
+    <button id="showRegister" class="btn primary wide">Criar minha conta</button>
+    <button id="showLogin" class="btn secondary wide">Já tenho uma conta</button>
+    <div class="auth-note">Este Alpha privado salva a conta somente neste navegador. Não use uma senha que você utiliza em outros serviços.</div>
+  </div>
+  <form id="registerForm" class="hidden">
+    <h1>Criar conta</h1><p>Leva menos de um minuto.</p>
+    <div class="auth-grid">
+      <label>Nome completo<input id="regName" autocomplete="name" required></label>
+      <label>Como gostaria de ser chamado?<input id="regDisplay" autocomplete="nickname" required></label><label>Tipo de conta<div class="role-picker"><button type="button" class="role-option active" data-role="student"><strong>🎓 Aluno</strong><small>Aprender e cumprir missões.</small></button><button type="button" class="role-option" data-role="supervisor"><strong>📊 Supervisor</strong><small>Acompanhar alunos ou equipe.</small></button></div><input id="regRole" type="hidden" value="student"></label><label id="orgLabel" class="hidden">Empresa, escola ou família<input id="regOrganization" placeholder="Ex.: Hotel Central"></label>
+      <label>E-mail<input id="regEmail" type="email" autocomplete="email" required></label>
+      <label>Senha<input id="regPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Confirmar senha<input id="regConfirm" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="terms"><input id="regTerms" type="checkbox" required> Aceito participar deste teste privado e entendo que os dados ficam salvos somente neste navegador.</label>
+    </div>
+    <p id="registerError" class="auth-error"></p>
+    <button class="btn primary wide" type="submit">Criar minha conta</button>
+    <button id="backFromRegister" class="auth-link" type="button">Voltar</button>
+  </form>
+  <form id="loginForm" class="hidden">
+    <h1>Entrar</h1><p>Continue sua jornada de onde parou.</p>
+    <div class="auth-grid">
+      <label>E-mail<input id="loginEmail" type="email" autocomplete="email" required></label>
+      <label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <label class="terms"><input id="rememberMe" type="checkbox" checked> Lembrar meu e-mail neste computador.</label>
+    </div>
+    <p id="loginError" class="auth-error"></p>
+    <button class="btn primary wide" type="submit">Entrar</button>
+    <div class="auth-row"><button id="forgotPassword" class="auth-link" type="button">Esqueci minha senha</button><button id="backFromLogin" class="auth-link" type="button">Voltar</button></div>
+  </form>
+</section>
+<section id="academyView" class="academy-view hidden">
+  <h1>Escolha sua Academy</h1>
+  <p>Aprenda inglês para sua profissão ou para situações reais do dia a dia.</p>
+  <div class="academy-grid">
+    <button class="academy-card available" type="button" data-academy="security_vspp">
+      <span class="academy-badge">Disponível</span><div class="academy-icon">🛡️</div>
+      <strong>VSPP Academy</strong>
+      <small>Professional English for Security — vigilância, controle de acesso e proteção executiva.</small>
+    </button>
+    <button class="academy-card available" type="button" data-academy="hotel">
+      <span class="academy-badge">Disponível</span><div class="academy-icon">🏨</div>
+      <strong>Hotel Academy</strong>
+      <small>Professional English for Hospitality — recepção, reservas e atendimento ao hóspede.</small>
+    </button>
+    <button class="academy-card available" type="button" data-academy="restaurant">
+      <span class="academy-badge">Disponível</span><div class="academy-icon">🍽️</div>
+      <strong>Restaurant Academy</strong>
+      <small>Professional English for Food Service — recepção, pedidos, cardápio e atendimento.</small>
+    </button>
+    <button class="academy-card available" type="button" data-academy="conversation">
+      <span class="academy-badge">Disponível</span><div class="academy-icon">💬</div>
+      <strong>Conversation Academy</strong>
+      <small>Everyday English — conversas naturais, viagens, amigos, hobbies e vida cotidiana.</small>
+    </button>
+  </div>
+  <div class="academy-note">Você pode trocar de Academy depois. O progresso de cada uma fica salvo separadamente.</div><div class="link-box"><strong>Vincular a um supervisor</strong><p style="color:var(--muted);font-size:13px">Digite o código recebido do gerente, escola ou responsável.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="supervisorCodeInput" placeholder="Ex.: MY-AB12CD" style="flex:1;min-width:180px"><button id="linkSupervisor" type="button" class="btn secondary">Vincular</button></div><div id="linkSupervisorStatus" class="status"></div></div>
+</section>
+<section id="supervisorView" class="supervisor-view hidden"><div class="supervisor-head"><div><div class="eyebrow">Painel do Supervisor</div><h1 id="supervisorTitle" style="margin:4px 0">Acompanhamento</h1><p style="color:var(--muted);margin:0">Veja frequência, progresso e desempenho sem acessar conversas privadas. O acesso social pode ser ativado ou desativado na conta do aluno.</p></div><div><small style="display:block;color:var(--muted);margin-bottom:5px">Seu código de vínculo</small><div id="supervisorCode" class="supervisor-code"></div></div></div><div class="link-box"><strong>Como vincular alunos</strong><p style="color:var(--muted);font-size:13px">Envie o código acima. O aluno informa esse código depois do login.</p><button id="refreshSupervisor" type="button" class="btn secondary">Atualizar painel</button></div><div class="academy-note" style="margin:14px 0">
+ <strong>Como funciona o Índice my.teacher?</strong><br>
+ É uma pontuação de 0 a 100: até 30 pontos por atividade recente, até 40 pelo avanço nas missões e até 30 pelo desempenho de aprendizagem.
+</div>
+<div id="supervisorStudents" class="supervisor-grid"></div><div id="supervisorEmpty" class="supervisor-empty hidden">Nenhum aluno vinculado ainda.</div></section>
+
+<section id="communityView" class="community-panel hidden">
+  <div class="community-toolbar">
+    <div>
+      <div class="eyebrow">Comunidade</div>
+      <h2 id="communityTitle">Comunidade da Academy</h2>
+      <div class="online-pill"><span class="online-dot"></span><span id="onlineCount">Conectando...</span></div><div id="communityCloudStatus" class="helper">Conectando ao Supabase...</div>
+    </div>
+    <button id="closeCommunity" class="btn secondary" type="button">Voltar às aulas</button>
+  </div>
+
+  <div class="community-nav">
+    <button id="forumTab" class="active" type="button">Fórum</button>
+    <button id="roomsTab" type="button">Salas de conversa</button>
+    <button id="safetyTab" type="button">Segurança</button>
+  </div>
+
+  <div id="forumPanel">
+    <form id="postForm" class="community-form">
+      <input id="postTitle" maxlength="80" placeholder="Título da dúvida ou conversa">
+      <textarea id="postBody" maxlength="500" placeholder="Escreva sua mensagem. Não compartilhe telefone, endereço ou dados pessoais."></textarea>
+      <button class="btn primary" type="submit">Publicar no fórum</button>
+    </form>
+    <div id="forumList" class="community-list"></div>
+  </div>
+
+  <div id="roomsPanel" class="hidden">
+    <div class="safety-note">As salas são públicas e moderadas. Mensagens privadas entre desconhecidos não estão disponíveis nesta versão.</div>
+    
+<div class="create-room-card">
+  <strong>Criar Conversation Room</strong>
+  <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">A sala desaparece automaticamente após o tempo escolhido.</p>
+  <form id="createRoomForm" class="community-form">
+    <input id="roomNameInput" maxlength="60" placeholder="Nome da sala">
+    <select id="roomLevelInput">
+      <option value="all">Todos os níveis</option>
+      <option value="pre_beginner">Pré-iniciante</option>
+      <option value="beginner">Iniciante</option>
+      <option value="intermediate">Intermediário</option>
+      <option value="advanced">Avançado</option>
+    </select>
+    <select id="roomCapacityInput">
+      <option value="2">2 pessoas</option>
+      <option value="4" selected>4 pessoas</option>
+      <option value="8">8 pessoas</option>
+    </select>
+    <select id="roomDurationInput">
+      <option value="30">30 minutos</option>
+      <option value="60">1 hora</option>
+      <option value="1440" selected>24 horas</option>
+    </select>
+    <label class="terms"><input id="roomEnglishOnlyInput" type="checkbox"><span>Somente inglês</span></label>
+    <button class="btn primary" type="submit">Criar sala</button>
+  </form>
+</div>
+<div id="roomList" class="community-list"></div>
+
+    <div id="activeRoom" class="hidden">
+      <h3 id="activeRoomTitle"></h3>
+      <div id="roomMessages" class="community-list"></div>
+      <form id="roomMessageForm" class="community-form">
+        <input id="roomMessage" maxlength="240" placeholder="Escreva uma mensagem para a sala">
+        <button class="btn primary" type="submit">Enviar para a sala</button>
+      </form>
+      <button id="leaveRoom" class="btn secondary" type="button">Sair da sala</button>
+    </div>
+  </div>
+
+  <div id="safetyPanel" class="hidden">
+    <h3>Segurança da comunidade</h3>
+    <div class="safety-note">
+      Não compartilhe telefone, endereço, documentos, senhas ou informações financeiras. Use Denunciar ou Bloquear quando necessário.
+    </div>
+    <label class="terms" style="margin-top:14px">
+      <input id="socialAccessToggle" type="checkbox">
+      <span>Permitir meu acesso às áreas sociais</span>
+    </label>
+    <div id="blockedList" class="community-list"></div>
+  </div>
+</section>
+
+<section id="teacherApp" class="teacher hidden">
+<div class="head"><div class="avatar">T</div><div><span class="eyebrow">Sua nova teacher</span><h1 id="title">Primeiro encontro</h1></div><button id="voiceToggle" class="voice-toggle">🔊 Voz ligada</button></div>
+<div class="progress-row"><span id="progressLabel">Boas-vindas</span><span id="progressCount">0/6</span></div><div class="track"><div id="fill" class="fill"></div></div>
+<div id="message" class="message"></div><div id="helper" class="helper"></div>
+<div class="mode"><button data-mode="both" class="active">Voz + texto</button><button data-mode="text">Só texto</button><button data-mode="voice">Só voz</button></div>
+<div id="currentTask" class="current-task hidden"><small>O que você deve responder agora</small><strong id="currentTaskText"></strong></div><button id="focusTask" type="button" class="secondary btn" style="margin-top:10px">Ver pedido atual</button><div id="chat" class="chat" aria-live="polite"></div>
+<div id="composer" class="answers"><input id="answer" autocomplete="off" placeholder="Digite sua resposta..."><button id="send" class="btn primary">Enviar</button><button id="mic" class="btn secondary">🎙 Falar</button></div>
+<button id="continue" class="btn primary wide hidden">Continuar</button><p id="status" class="status"></p>
+<div id="summary" class="summary hidden"></div>
+<div id="review" class="review hidden"><h2>Feedback do aluno</h2><p>Conte como foi sua experiência nesta Academy.</p><div class="review-grid">
+<label>Entendi o que fazer<select id="r1"><option value="">Selecione</option><option value="5">Totalmente</option><option value="4">Quase sempre</option><option value="3">Algumas dúvidas</option><option value="2">Fiquei confuso</option><option value="1">Não consegui</option></select></label>
+<label>A Teacher pareceu natural<select id="r2"><option value="">Selecione</option><option value="5">Muito natural</option><option value="4">Boa</option><option value="3">Razoável</option><option value="2">Artificial</option><option value="1">Não funcionou</option></select></label>
+<label>Áudio e microfone<select id="r3"><option value="">Selecione</option><option value="5">Muito bons</option><option value="4">Bons</option><option value="3">Parciais</option><option value="2">Problemas</option><option value="1">Não funcionaram</option><option value="0">Não testei</option></select></label>
+<label>Eu faria outra missão<select id="r4"><option value="">Selecione</option><option value="5">Com certeza</option><option value="4">Provavelmente</option><option value="3">Talvez</option><option value="2">Provavelmente não</option><option value="1">Não</option></select></label>
+<label>Onde ficou em dúvida?<textarea id="doubt"></textarea></label><label>Qual foi o melhor momento?<textarea id="best"></textarea></label></div><button id="submitReview" class="btn primary wide">Finalizar avaliação</button><div id="reviewResult" class="result hidden"></div></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);
+const authEl = $("#auth");
+const teacherAppEl = $("#teacherApp");
+const supervisorViewEl=$("#supervisorView");
+const supervisorCodeEl=$("#supervisorCode");
+const supervisorTitleEl=$("#supervisorTitle");
+const supervisorStudentsEl=$("#supervisorStudents");
+const supervisorEmptyEl=$("#supervisorEmpty");
+const refreshSupervisorBtn=$("#refreshSupervisor");
+const supervisorCodeInputEl=$("#supervisorCodeInput");
+const linkSupervisorBtn=$("#linkSupervisor");
+const linkSupervisorStatusEl=$("#linkSupervisorStatus");
+const academyViewEl = $("#academyView");
+const authWelcomeEl = $("#authWelcome");
+const registerFormEl = $("#registerForm");
+const loginFormEl = $("#loginForm");
+const userChipEl = $("#userChip");
+const logoutBtn = $("#logout");
+const showRegisterBtn = $("#showRegister");
+const showLoginBtn = $("#showLogin");
+const backFromRegisterBtn = $("#backFromRegister");
+const backFromLoginBtn = $("#backFromLogin");
+const forgotPasswordBtn = $("#forgotPassword");
+const registerErrorEl = $("#registerError");
+const loginErrorEl = $("#loginError");
+const messageEl = $("#message");
+const helperEl = $("#helper");
+const chatEl = $("#chat");const currentTaskEl=$("#currentTask");const currentTaskTextEl=$("#currentTaskText");const focusTaskBtn=$("#focusTask");
+const reviewEl = $("#review");
+const summaryEl = $("#summary");
+const continueBtn = $("#continue");
+const composerEl = $("#composer");
+const titleEl = $("#title");
+const progressLabelEl = $("#progressLabel");
+const progressCountEl = $("#progressCount");
+const fillEl = $("#fill");
+const answerEl = $("#answer");
+const sendBtn = $("#send");
+const micBtn = $("#mic");
+const voiceToggleBtn = $("#voiceToggle");
+const statusEl = $("#status");
+const resetBtn = $("#reset");
+const changeAcademyBtn = $("#changeAcademy");
+const communityBtn=$("#communityBtn");
+const communityViewEl=$("#communityView");
+const communityTitleEl=$("#communityTitle");
+const closeCommunityBtn=$("#closeCommunity");
+const forumTab=$("#forumTab"),roomsTab=$("#roomsTab"),safetyTab=$("#safetyTab");
+const forumPanel=$("#forumPanel"),roomsPanel=$("#roomsPanel"),safetyPanel=$("#safetyPanel");
+const postForm=$("#postForm"),postTitle=$("#postTitle"),postBody=$("#postBody"),forumList=$("#forumList");
+const roomList=$("#roomList"),activeRoom=$("#activeRoom"),activeRoomTitle=$("#activeRoomTitle"),roomMessages=$("#roomMessages");
+const createRoomForm=$("#createRoomForm"),roomNameInput=$("#roomNameInput"),roomLevelInput=$("#roomLevelInput"),roomCapacityInput=$("#roomCapacityInput"),roomDurationInput=$("#roomDurationInput"),roomEnglishOnlyInput=$("#roomEnglishOnlyInput");
+const roomMessageForm=$("#roomMessageForm"),roomMessage=$("#roomMessage"),leaveRoomBtn=$("#leaveRoom");
+const socialAccessToggle=$("#socialAccessToggle"),blockedList=$("#blockedList"),onlineCount=$("#onlineCount"),communityCloudStatus=$("#communityCloudStatus");
+
+const submitReviewBtn = $("#submitReview");
+const reviewResultEl = $("#reviewResult");
+const r1El = $("#r1");
+const r2El = $("#r2");
+const r3El = $("#r3");
+const r4El = $("#r4");
+const doubtEl = $("#doubt");
+const bestEl = $("#best");
+const CALIBRATION_VERSION=4;
+const defaultState=()=>({stage:'academy',academy:null,q:0,answers:[],mission:0,voice:true,mode:'both',chat:[],calibrationDifficulty:1,calibrationScore:0,calibrationHistory:[],calibrationMomentum:0,calibrationVersion:0,level:null,levelManuallySelected:false});
+let currentUser=null;
+let state=defaultState();
+function normalizeEmail(v){return String(v||'').trim().toLowerCase()}
+async function hashPassword(value){
+  if(window.crypto?.subtle){const data=new TextEncoder().encode(value);const digest=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+  return btoa(unescape(encodeURIComponent(value)));
+}
+function getAccounts(){try{return JSON.parse(localStorage.getItem('myteacher_accounts')||'{}')}catch{return {}}}
+function setAccounts(v){localStorage.setItem('myteacher_accounts',JSON.stringify(v))}
+function stateKeyFor(academy){
+ const suffix=academy||'profile';
+ return currentUser?`myteacher_beta_${currentUser.email}_${suffix}`:`myteacher_beta_guest_${suffix}`;
+}
+function stateKey(){return stateKeyFor(state?.academy)}
+function loadUserState(){
+ try{state={...defaultState(),...(JSON.parse(localStorage.getItem(stateKey())||'null')||{})}}catch{state=defaultState()}
+ if(!state.academy){state.stage='academy';state.academy=null;return}
+ const calibrationIsCurrent=state.calibrationVersion===CALIBRATION_VERSION&&(state.calibrationHistory||[]).length===6;
+ if(!calibrationIsCurrent){
+  const preserved={academy:state.academy,voice:state.voice,mode:state.mode};
+  state={...defaultState(),...preserved,stage:'welcome'};
+  save();
+ }
+}
+
+function generateSupervisorCode(){
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let value='MY-';
+ for(let i=0;i<6;i++)value+=chars[Math.floor(Math.random()*chars.length)];
+ return value;
+}
+function accountBySupervisorCode(code){
+ const normalized=String(code||'').trim().toUpperCase();
+ return Object.values(getAccounts()).find(a=>a.role==='supervisor'&&a.supervisorCode===normalized)||null;
+}
+function getStudentAcademyStates(email){
+ const result=[];const prefix=`myteacher_beta_${email}_`;
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);if(!key||!key.startsWith(prefix)||key.endsWith('_profile'))continue;
+  try{const value=JSON.parse(localStorage.getItem(key));if(value?.academy)result.push(value)}catch{}
+ }
+ return result;
+}
+function academyLabel(key){return ({security_vspp:'VSPP Academy',hotel:'Hotel Academy',restaurant:'Restaurant Academy',conversation:'Conversation Academy'})[key]||key||'Sem Academy'}
+function supervisorStudentSummary(student){
+ const states=getStudentAcademyStates(student.email);
+ const stateLatest=[...states].sort((a,b)=>new Date(b.lastActivityAt||0)-new Date(a.lastActivityAt||0))[0];
+ const last=student.lastActivityAt||stateLatest?.lastActivityAt||student.createdAt;
+ const days=last?Math.floor((Date.now()-new Date(last).getTime())/86400000):999;
+ const status=days<=3?['Ativo','status-active']:days<=7?['Atenção','status-watch']:['Inativo','status-inactive'];
+ const completed=states.filter(x=>x.stage==='done').length;
+
+ const activityPoints=days<=3?30:days<=7?22:days<=14?12:days<=30?5:0;
+ const stageWeights={academy:0,welcome:5,calibration:15,calibrated:25,mission:32,done:40};
+ const progressPoints=states.length
+  ? Math.round(states.reduce((sum,x)=>sum+(stageWeights[x.stage]||0),0)/states.length)
+  : 0;
+ const learningPoints=states.length
+  ? Math.round(states.reduce((sum,x)=>{
+      const calibration=Math.min(12,Math.max(0,Number(x.calibrationScore||0)));
+      return sum+(calibration/12)*30;
+    },0)/states.length)
+  : 0;
+
+ const index=Math.max(0,Math.min(100,activityPoints+progressPoints+learningPoints));
+ const indexStatus=index>=80?['Excelente evolução','#167c52']:
+  index>=60?['Bom progresso','#1d4ed8']:
+  index>=40?['Precisa praticar','#a85c13']:
+  ['Atenção','#b42318'];
+
+ return {
+  states,current:stateLatest,last,days,status,completed,index,indexStatus,
+  components:{activity:activityPoints,progress:progressPoints,learning:learningPoints}
+ };
+}
+function renderSupervisorDashboard(){
+ const accounts=getAccounts();
+ const students=Object.values(accounts).filter(a=>a.role!=='supervisor'&&(a.supervisorCodes||[]).includes(currentUser.supervisorCode));
+ supervisorTitleEl.textContent=currentUser.organization||currentUser.displayName||'Acompanhamento';
+ supervisorCodeEl.textContent=currentUser.supervisorCode||'—';
+ supervisorStudentsEl.innerHTML='';
+ supervisorEmptyEl.classList.toggle('hidden',students.length>0);
+
+ students.forEach(student=>{
+  const info=supervisorStudentSummary(student);
+  const current=info.current;
+  const card=document.createElement('article');
+  card.className='student-card';
+  card.innerHTML=`
+   <span class="status-pill ${info.status[1]}">${info.status[0]}</span>
+   <h3>${student.displayName||student.name}</h3>
+   <p>${student.email}</p>
+   <p><strong>Academy atual:</strong> ${academyLabel(current?.academy)}</p>
+   <p><strong>Nível:</strong> ${current?.level?levelLabel(current.level):'Ainda não definido'}</p>
+   <p><strong>Último acesso:</strong> ${info.last?new Date(info.last).toLocaleDateString('pt-BR'):'Sem acesso'}</p>
+
+   <div class="supervisor-score">
+    <div class="score-ring" style="--score:${info.index}">
+     <div><strong>${info.index}</strong><small>de&nbsp;100</small></div>
+    </div>
+    <div>
+     <div class="score-label">Índice my.teacher</div>
+     <div class="score-status" style="color:${info.indexStatus[1]}">${info.indexStatus[0]}</div>
+     <div class="score-explanation">
+      Combina atividade recente, avanço nas missões e desempenho na aprendizagem.
+     </div>
+    </div>
+   </div>
+
+   <div class="metric-grid">
+    <div class="metric-card"><small>Academies usadas</small><strong>${info.states.length}</strong></div>
+    <div class="metric-card"><small>Missões concluídas</small><strong>${info.completed}</strong></div>
+    <div class="metric-card"><small>Atividade recente</small><strong>${info.components.activity}/30</strong></div>
+    <div class="metric-card"><small>Aprendizagem</small><strong>${info.components.learning}/30</strong></div>
+   </div>
+  `;
+  supervisorStudentsEl.appendChild(card);
+ });
+}
+function enterSupervisor(user){
+ currentUser=user;authEl.classList.add('hidden');academyViewEl.classList.add('hidden');teacherAppEl.classList.add('hidden');supervisorViewEl.classList.remove('hidden');resetBtn.classList.add('hidden');changeAcademyBtn.classList.add('hidden');communityBtn.classList.add('hidden');logoutBtn.classList.remove('hidden');userChipEl.classList.remove('hidden');userChipEl.textContent=user.displayName||user.name;renderSupervisorDashboard();
+}
+function showAuth(view='welcome'){authEl.classList.remove('hidden');academyViewEl.classList.add('hidden');teacherAppEl.classList.add('hidden');supervisorViewEl.classList.add('hidden');resetBtn.classList.add('hidden');changeAcademyBtn.classList.add('hidden');communityBtn.classList.add('hidden');logoutBtn.classList.add('hidden');userChipEl.classList.add('hidden');authWelcomeEl.classList.toggle('hidden',view!=='welcome');registerFormEl.classList.toggle('hidden',view!=='register');loginFormEl.classList.toggle('hidden',view!=='login');registerErrorEl.textContent='';loginErrorEl.textContent=''}
+function enterApp(user){if(user.role==='supervisor'){enterSupervisor(user);return}currentUser=user;loadUserState();authEl.classList.add('hidden');academyViewEl.classList.add('hidden');teacherAppEl.classList.add('hidden');resetBtn.classList.remove('hidden');changeAcademyBtn.classList.remove('hidden');communityBtn.classList.remove('hidden');logoutBtn.classList.remove('hidden');userChipEl.classList.remove('hidden');userChipEl.textContent=user.displayName||user.name;render()}
+function restoreSession(){const raw=localStorage.getItem('myteacher_session')||sessionStorage.getItem('myteacher_session');const accounts=getAccounts();const emails=Object.keys(accounts);let rememberedEmail='';if(raw){try{rememberedEmail=JSON.parse(raw)?.email||''}catch{rememberedEmail=''}}currentUser=null;academyViewEl.classList.add('hidden');teacherAppEl.classList.add('hidden');if(emails.length){showAuth('login');const preferred=rememberedEmail&&accounts[rememberedEmail]?rememberedEmail:emails[0];if(preferred)$('#loginEmail').value=preferred;$('#loginPassword').value='';}else{showAuth('welcome')}}
+const academies={
+ security_vspp:{name:'VSPP Academy',short:'VSPP',subtitle:'Professional English for Security',welcome:'inglês para segurança, controle de acesso e proteção executiva',nextFocus:'comunicação profissional em segurança'},
+ hotel:{name:'Hotel Academy',short:'Hotel',subtitle:'Professional English for Hospitality',welcome:'inglês para recepção, reservas e atendimento ao hóspede',nextFocus:'atendimento e hospitalidade'},
+ restaurant:{name:'Restaurant Academy',short:'Restaurant',subtitle:'Professional English for Food Service',welcome:'inglês para atendimento, pedidos e situações de restaurante',nextFocus:'atendimento e serviço de alimentação'},
+ conversation:{name:'Conversation Academy',short:'Conversation',subtitle:'Everyday English',welcome:'inglês para conversas reais do cotidiano',nextFocus:'fluência e confiança em conversas do dia a dia'}
+};
+const calibrationQuestionsByAcademy={
+ security_vspp:{
+ 0:["What's your name?","Do you work in security?","Do you work during the day or at night?"],
+ 1:["Where do you work?","What do you do at work?","Do you check visitors' identification?"],
+ 2:["What do you usually say when a visitor arrives?","How do you ask someone to wait?","What equipment do you use at work?"],
+ 3:["Can you describe your routine at the entrance gate?","How would you help a foreign visitor?","Tell me about a problem you solved at work."],
+ 4:["What would you do if an unauthorized person tried to enter?","How would you explain a security rule politely?","Describe how you would respond during an emergency."]
+ },
+ hotel:{
+ 0:["What's your name?","Do you work in a hotel?","Do you talk to guests at work?"],
+ 1:["Where do you work?","What is your job at the hotel?","Do you help guests with check-in?"],
+ 2:["What do you say when a guest arrives?","How do you ask for a reservation name?","How do you explain the breakfast time?"],
+ 3:["Can you describe the check-in process?","How would you help a guest with a complaint?","Tell me about a busy day at the hotel."],
+ 4:["How would you handle an overbooking situation?","How would you respond to an angry guest professionally?","Describe how you would solve a complex guest request."]
+ },
+ restaurant:{
+ 0:["What's your name?","Do you work in a restaurant?","Do you serve customers?"],
+ 1:["Where do you work?","What is your job in the restaurant?","Do you take orders?"],
+ 2:["What do you say when a customer arrives?","How do you ask if someone is ready to order?","How do you recommend a dish?"],
+ 3:["Can you describe how you take an order?","How would you explain a menu item?","Tell me about a difficult customer situation."],
+ 4:["How would you handle a serious food allergy request?","How would you resolve a complaint about a meal?","Describe how you would serve an important international guest."]
+ },
+ conversation:{
+ 0:["What's your name?","Where are you from?","Do you like English?"],
+ 1:["What do you do every day?","What do you like to do in your free time?","Do you have a favorite movie or song?"],
+ 2:["Tell me about your family.","What did you do yesterday?","Where would you like to travel?"],
+ 3:["Can you describe a memorable day in your life?","What is something you would like to learn?","Tell me about a person you admire."],
+ 4:["What do you think makes a good friendship?","How has technology changed the way people communicate?","If you could live anywhere for one year, where would you go and why?"]
+ }
+};
+function academyInfo(){return academies[state.academy]||academies.security_vspp}
+function calibrationQuestions(){return calibrationQuestionsByAcademy[state.academy]||calibrationQuestionsByAcademy.security_vspp}
+function cleanWords(text){return text.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean)}
+function evaluateCalibrationAnswer(text,difficulty){
+ const words=cleanWords(text);
+ const joined=` ${words.join(' ')} `;
+ const help=/\b(i don't know|dont know|não sei|nao sei|help|português|portugues|não entendi|nao entendi)\b/i.test(text);
+ const englishMarkers=[' i ',' my ',' am ',' is ',' are ',' from ',' work ',' study ',' like ',' want ',' because ',' usually ',' would ',' could ',' have ',' do ',' did ',' can ',' guest ',' hotel ',' room ',' reservation ',' customer ',' restaurant ',' menu ',' order ',' family ',' travel ',' friend ',' movie ',' visitor ',' security ',' identification ',' wait ',' gate ',' emergency '];
+ const markers=englishMarkers.filter(x=>joined.includes(x)).length;
+ const portugueseMarkers=[' eu ',' meu ',' minha ',' trabalho ',' vigilante ',' segurança ',' nao ',' não ',' sim ',' obrigado ',' visitante '];
+ const portugueseCount=portugueseMarkers.filter(x=>joined.includes(x)).length;
+ const wordTargets=[1,3,5,8,11];
+ const sentenceLike=/\b(i|my|we|he|she|they|it)\b/i.test(text)&&/\b(am|is|are|work|do|check|help|would|can|have|need|wait|protect)\b/i.test(text);
+ const strong=!help&&words.length>=wordTargets[difficulty]+3&&markers>=Math.max(1,Math.min(3,difficulty))&&sentenceLike;
+ const adequate=!help&&words.length>=wordTargets[difficulty]&&(difficulty===0||markers>=1||sentenceLike)&&portugueseCount<3;
+ return {strong,adequate,weak:help||(!adequate&&words.length<=Math.max(2,wordTargets[difficulty]-1)),wordCount:words.length};
+}
+function chooseCalibrationQuestion(){
+ const level=Math.max(0,Math.min(4,state.calibrationDifficulty||0));
+ const used=new Set((state.calibrationHistory||[]).map(x=>x.question));
+ const searchOrder=[level,level+1,level-1,level+2,level-2,level+3,level-3,level+4,level-4]
+   .filter((value,index,array)=>value>=0&&value<=4&&array.indexOf(value)===index);
+ for(const candidateLevel of searchOrder){
+   const question=calibrationQuestions()[candidateLevel].find(item=>!used.has(item));
+   if(question)return question;
+ }
+ const allQuestions=Object.values(calibrationQuestions()).flat();
+ return allQuestions.find(item=>!used.has(item))||allQuestions[state.q%allQuestions.length];
+}
+let lastBackchannel='';
+function chooseBackchannel(result){
+ const options=result.weak?['Mm-hm.','Okay.']:['Mm-hm.','Uh-huh.','Okay.'];
+ const available=options.filter(item=>item!==lastBackchannel);
+ const value=available[Math.floor(Math.random()*available.length)]||options[0];
+ lastBackchannel=value;
+ return value;
+}
+function shouldUseBackchannel(){return Math.random()<0.65}
+function updateCalibration(text,question){
+ const difficulty=Math.max(0,Math.min(4,state.calibrationDifficulty??1));
+ const result=evaluateCalibrationAnswer(text,difficulty);
+ let momentum=Number(state.calibrationMomentum||0);
+ if(result.strong)momentum=Math.min(2,momentum+1);
+ else if(result.weak)momentum=Math.max(-2,momentum-1);
+ else momentum=momentum>0?momentum-1:momentum<0?momentum+1:0;
+ let nextDifficulty=difficulty;
+ if(momentum>=2){nextDifficulty=Math.min(4,difficulty+1);momentum=0}
+ else if(momentum<=-2){nextDifficulty=Math.max(0,difficulty-1);momentum=0}
+ state.calibrationScore=(state.calibrationScore||0)+(result.strong?2:result.adequate?1:0);
+ state.calibrationHistory=state.calibrationHistory||[];
+ state.calibrationHistory.push({question,difficulty,result:result.strong?'strong':result.adequate?'adequate':'weak',wordCount:result.wordCount});
+ state.calibrationDifficulty=nextDifficulty;
+ state.calibrationMomentum=momentum;
+ return result;
+}
+const levelDefinitions={
+ pre_beginner:{label:'Pré-iniciante',description:'Frases essenciais, curtas e muito guiadas.'},
+ beginner:{label:'Iniciante',description:'Atendimento básico com frases completas.'},
+ intermediate:{label:'Intermediário',description:'Situações profissionais com explicações e decisões.'},
+ advanced:{label:'Avançado',description:'Comunicação estratégica, protocolos e situações complexas.'}
+};
+const missionsByAcademy={
+ security_vspp:{
+  pre_beginner:[
+   {fundamental:'Cumprimentar',topic:'Greeting',goal:'Cumprimentar um visitante.',title:'Cumprimento profissional',text:'Say: “Good morning.”',expect:['good morning']},
+   {fundamental:'Apresentar-se',topic:'Professional Introduction',goal:'Dizer nome e função.',title:'Apresentação',text:'Say: “My name is Ana. I am security.”',expect:['my name is','security']},
+   {fundamental:'Fazer triagem',topic:'Screening',goal:'Pedir identificação.',title:'Identificação',text:'Say: “ID, please.”',expect:['id','identification']},
+   {fundamental:'Direcionar',topic:'Directions',goal:'Pedir para aguardar.',title:'Aguardar',text:'Say: “Please wait here.”',expect:['please wait','wait here']}
+  ],
+  beginner:[
+   {fundamental:'Cumprimentar',topic:'Greeting',goal:'Receber um visitante.',title:'Recebendo um visitante',text:'Say: “Good morning. May I help you?”',expect:['good morning','may i help']},
+   {fundamental:'Apresentar-se',topic:'Professional Introduction',goal:'Explicar sua função.',title:'Apresentação profissional',text:'Introduce yourself as a security officer.',expect:['my name is','security officer','i work in security']},
+   {fundamental:'Fazer triagem',topic:'Screening',goal:'Confirmar nome e empresa.',title:'Confirmando dados',text:'Ask for the visitor’s name, company and ID.',expect:['name','company','id','identification']},
+   {fundamental:'Direcionar',topic:'Directions',goal:'Orientar enquanto confirma acesso.',title:'Orientando o visitante',text:'Say: “Please wait here while I confirm your authorization.”',expect:['please wait','confirm','authorization']}
+  ],
+  intermediate:[
+   {fundamental:'Abordagem profissional',topic:'Professional Greeting',goal:'Identificar a necessidade.',title:'Abordagem profissional',text:'Greet the visitor and ask how you can help.',expect:['how may i help','how can i help']},
+   {fundamental:'Pedir esclarecimento',topic:'Clarification',goal:'Pedir repetição com educação.',title:'Esclarecendo informações',text:'Ask the visitor to repeat or explain the purpose of the visit.',expect:['could you repeat','could you explain','purpose']},
+   {fundamental:'Verificar acesso',topic:'Screening & Verification',goal:'Explicar o procedimento.',title:'Verificação de acesso',text:'Ask for valid ID and explain that you will verify authorization.',expect:['valid id','verify','authorization']},
+   {fundamental:'Resolver',topic:'Resolution',goal:'Recusar acesso e orientar o próximo passo.',title:'Acesso não autorizado',text:'Politely refuse entry and offer the next action.',expect:['not authorized','cannot enter','contact','wait']}
+  ],
+  advanced:[
+   {fundamental:'Presença profissional',topic:'Command Presence',goal:'Abordar com autoridade calma.',title:'Presença profissional',text:'Address suspicious behavior calmly and professionally.',expect:['sir','maam','please','security procedure']},
+   {fundamental:'Desescalar',topic:'De-escalation',goal:'Reduzir tensão.',title:'Desescalada',text:'Calm an upset visitor while maintaining the security boundary.',expect:['understand','remain calm','help','procedure']},
+   {fundamental:'Tomar decisão',topic:'Risk Communication',goal:'Explicar risco e protocolo.',title:'Decisão de segurança',text:'Explain why access cannot be granted and describe the protocol.',expect:['risk','protocol','cannot grant','authorized']},
+   {fundamental:'Responder à emergência',topic:'Emergency Response',goal:'Dar instruções claras.',title:'Resposta à emergência',text:'Give clear instructions during an emergency evacuation.',expect:['evacuate','exit','follow','emergency']}
+  ]
+ },
+ hotel:{
+  pre_beginner:[
+   {fundamental:'Cumprimentar',topic:'Greeting Guests',goal:'Cumprimentar um hóspede.',title:'Boas-vindas',text:'Say: “Welcome to our hotel.”',expect:['welcome','hotel']},
+   {fundamental:'Pedir o nome',topic:'Guest Name',goal:'Pedir o nome da reserva.',title:'Nome da reserva',text:'Say: “Your name, please.”',expect:['your name','name please']},
+   {fundamental:'Entregar chave',topic:'Room Key',goal:'Entregar a chave.',title:'Chave do quarto',text:'Say: “Here is your room key.”',expect:['room key','here is']},
+   {fundamental:'Informar horário',topic:'Hotel Information',goal:'Informar o café da manhã.',title:'Café da manhã',text:'Say: “Breakfast is at seven.”',expect:['breakfast','seven']}
+  ],
+  beginner:[
+   {fundamental:'Recepcionar',topic:'Check-in Greeting',goal:'Iniciar o check-in.',title:'Recebendo o hóspede',text:'Say: “Good afternoon. Welcome to our hotel.”',expect:['good afternoon','welcome']},
+   {fundamental:'Confirmar reserva',topic:'Reservation',goal:'Pedir o nome da reserva.',title:'Confirmando reserva',text:'Ask: “What name is the reservation under?”',expect:['reservation','name']},
+   {fundamental:'Explicar o quarto',topic:'Room Information',goal:'Informar número e andar.',title:'Informações do quarto',text:'Explain the room number and floor.',expect:['room','floor']},
+   {fundamental:'Orientar',topic:'Hotel Directions',goal:'Explicar onde fica o elevador.',title:'Direções no hotel',text:'Tell the guest where the elevator is.',expect:['elevator','left','right','floor']}
+  ],
+  intermediate:[
+   {fundamental:'Conduzir check-in',topic:'Check-in Process',goal:'Explicar o processo.',title:'Check-in completo',text:'Explain the documents and steps needed for check-in.',expect:['passport','document','check-in','signature']},
+   {fundamental:'Resolver solicitação',topic:'Guest Request',goal:'Responder a um pedido.',title:'Pedido do hóspede',text:'Respond to a guest asking for a late check-out.',expect:['late check-out','available','fee','confirm']},
+   {fundamental:'Lidar com reclamação',topic:'Complaint Handling',goal:'Demonstrar empatia e agir.',title:'Reclamação do quarto',text:'Handle a complaint about noise in the room.',expect:['sorry','understand','change','room','solve']},
+   {fundamental:'Recomendar',topic:'Concierge',goal:'Dar uma recomendação local.',title:'Recomendação turística',text:'Recommend a nearby restaurant and explain how to get there.',expect:['recommend','nearby','walk','taxi','restaurant']}
+  ],
+  advanced:[
+   {fundamental:'Gerenciar conflito',topic:'Service Recovery',goal:'Recuperar uma experiência ruim.',title:'Recuperação de serviço',text:'Resolve an angry guest’s complaint after a serious service failure.',expect:['apologize','solution','compensation','manager']},
+   {fundamental:'Negociar solução',topic:'Overbooking',goal:'Oferecer alternativas.',title:'Overbooking',text:'Explain an overbooking situation and offer professional alternatives.',expect:['overbooked','alternative','upgrade','transfer']},
+   {fundamental:'Atendimento VIP',topic:'VIP Service',goal:'Personalizar o atendimento.',title:'Hóspede VIP',text:'Welcome a VIP guest and confirm special arrangements.',expect:['welcome','arrangements','suite','assistant']},
+   {fundamental:'Coordenar emergência',topic:'Hotel Emergency',goal:'Orientar hóspedes.',title:'Emergência no hotel',text:'Give calm instructions during a hotel emergency.',expect:['emergency','exit','stairs','remain calm']}
+  ]
+ },
+ restaurant:{
+  pre_beginner:[
+   {fundamental:'Cumprimentar',topic:'Greeting Customers',goal:'Receber um cliente.',title:'Boas-vindas',text:'Say: “Welcome.”',expect:['welcome']},
+   {fundamental:'Oferecer mesa',topic:'Seating',goal:'Levar o cliente à mesa.',title:'Mesa',text:'Say: “This way, please.”',expect:['this way','please']},
+   {fundamental:'Entregar cardápio',topic:'Menu',goal:'Entregar o cardápio.',title:'Cardápio',text:'Say: “Here is the menu.”',expect:['menu','here is']},
+   {fundamental:'Pedir pedido',topic:'Order',goal:'Perguntar sobre o pedido.',title:'Pedido',text:'Say: “Are you ready to order?”',expect:['ready to order','order']}
+  ],
+  beginner:[
+   {fundamental:'Recepcionar',topic:'Greeting',goal:'Receber e perguntar quantas pessoas.',title:'Recebendo clientes',text:'Welcome the customers and ask how many people are in the party.',expect:['welcome','how many','people']},
+   {fundamental:'Apresentar cardápio',topic:'Menu',goal:'Explicar uma opção.',title:'Apresentando o cardápio',text:'Recommend one dish from the menu.',expect:['recommend','dish','menu']},
+   {fundamental:'Tomar pedido',topic:'Taking Orders',goal:'Perguntar bebidas e pratos.',title:'Tomando o pedido',text:'Ask for the customer’s drink and main course.',expect:['drink','main course','would you like']},
+   {fundamental:'Finalizar atendimento',topic:'Payment',goal:'Oferecer a conta.',title:'Conta',text:'Ask if the customer would like the bill.',expect:['bill','check','would you like']}
+  ],
+  intermediate:[
+   {fundamental:'Explicar pratos',topic:'Menu Description',goal:'Descrever ingredientes e preparo.',title:'Descrição do prato',text:'Describe a dish and its main ingredients.',expect:['ingredients','grilled','served','sauce']},
+   {fundamental:'Recomendar',topic:'Recommendation',goal:'Fazer uma sugestão personalizada.',title:'Recomendação',text:'Recommend a dish based on the customer’s preferences.',expect:['recommend','prefer','spicy','vegetarian']},
+   {fundamental:'Tratar alergia',topic:'Food Allergy',goal:'Confirmar restrições.',title:'Alergia alimentar',text:'Respond to a customer with a food allergy.',expect:['allergy','contains','chef','safe']},
+   {fundamental:'Resolver reclamação',topic:'Complaint Handling',goal:'Corrigir um problema.',title:'Problema com o prato',text:'Handle a complaint about an incorrect order.',expect:['sorry','replace','order','correct']}
+  ],
+  advanced:[
+   {fundamental:'Atendimento consultivo',topic:'Fine Dining Service',goal:'Conduzir uma experiência completa.',title:'Atendimento premium',text:'Guide an international guest through a multi-course menu.',expect:['course','pairing','recommend','experience']},
+   {fundamental:'Gerenciar alergia crítica',topic:'Critical Allergy',goal:'Coordenar segurança alimentar.',title:'Alergia crítica',text:'Explain how the kitchen will prevent cross-contamination.',expect:['cross-contamination','kitchen','allergy','procedure']},
+   {fundamental:'Recuperar serviço',topic:'Service Recovery',goal:'Resolver uma falha séria.',title:'Recuperação de serviço',text:'Resolve a complaint from an important guest after a major delay.',expect:['apologize','delay','solution','complimentary']},
+   {fundamental:'Liderar comunicação',topic:'Team Coordination',goal:'Coordenar equipe e cliente.',title:'Coordenação do salão',text:'Explain to a guest how you are coordinating a complex special request.',expect:['coordinate','request','team','confirm']}
+  ]
+ },
+ conversation:{
+  pre_beginner:[
+   {fundamental:'Cumprimentar',topic:'Greetings',goal:'Dizer olá.',title:'Hello',text:'Say: “Hello. How are you?”',expect:['hello','how are you']},
+   {fundamental:'Apresentar-se',topic:'Introducing Yourself',goal:'Dizer nome e origem.',title:'Apresentação',text:'Say your name and where you are from.',expect:['my name is','i am from']},
+   {fundamental:'Falar de gostos',topic:'Likes',goal:'Dizer algo de que gosta.',title:'Gostos',text:'Say: “I like music.”',expect:['i like']},
+   {fundamental:'Encerrar conversa',topic:'Goodbye',goal:'Despedir-se.',title:'Despedida',text:'Say: “Nice to meet you. Goodbye.”',expect:['nice to meet you','goodbye']}
+  ],
+  beginner:[
+   {fundamental:'Iniciar conversa',topic:'Small Talk',goal:'Perguntar como alguém está.',title:'Começando uma conversa',text:'Start a short conversation and ask how the person is.',expect:['how are you','how is it going']},
+   {fundamental:'Falar da rotina',topic:'Daily Routine',goal:'Descrever o dia.',title:'Minha rotina',text:'Describe two things you do every day.',expect:['i usually','every day','morning']},
+   {fundamental:'Falar de hobbies',topic:'Hobbies',goal:'Conversar sobre interesses.',title:'Hobbies',text:'Talk about a hobby and ask the other person about theirs.',expect:['i like','hobby','what about you']},
+   {fundamental:'Fazer planos',topic:'Plans',goal:'Convidar alguém.',title:'Convite',text:'Invite someone to have coffee this weekend.',expect:['would you like','coffee','weekend']}
+  ],
+  intermediate:[
+   {fundamental:'Contar uma história',topic:'Past Experiences',goal:'Relatar algo que aconteceu.',title:'Uma experiência',text:'Tell a short story about something interesting you did recently.',expect:['yesterday','last','went','was']},
+   {fundamental:'Expressar opinião',topic:'Opinions',goal:'Dar opinião e motivo.',title:'Minha opinião',text:'Give your opinion about social media and explain why.',expect:['i think','because','in my opinion']},
+   {fundamental:'Manter conversa',topic:'Follow-up Questions',goal:'Fazer perguntas relacionadas.',title:'Continuando o assunto',text:'Respond to someone talking about travel and ask two follow-up questions.',expect:['where','when','why','how']},
+   {fundamental:'Resolver mal-entendido',topic:'Clarification',goal:'Pedir explicação.',title:'Não entendi',text:'Politely ask someone to explain or repeat an idea.',expect:['could you explain','could you repeat','what do you mean']}
+  ],
+  advanced:[
+   {fundamental:'Debater ideias',topic:'Discussion',goal:'Defender um ponto de vista.',title:'Discussão de ideias',text:'Discuss whether remote work improves quality of life.',expect:['however','because','on the other hand','i believe']},
+   {fundamental:'Narrar com detalhe',topic:'Storytelling',goal:'Criar uma narrativa envolvente.',title:'História marcante',text:'Tell a detailed story about a difficult decision you made.',expect:['decision','although','eventually','realized']},
+   {fundamental:'Adaptar registro',topic:'Social Register',goal:'Mudar o tom conforme a situação.',title:'Formal e informal',text:'Explain the same invitation in an informal and a more formal way.',expect:['would you like','do you want','pleased','join']},
+   {fundamental:'Conversar espontaneamente',topic:'Open Conversation',goal:'Sustentar um diálogo complexo.',title:'Conversa aberta',text:'Discuss a social change you expect in the next ten years.',expect:['future','change','society','technology']}
+  ]
+ }
+};
+function currentMission(){
+ const academy=missionsByAcademy[state.academy]||missionsByAcademy.security_vspp;
+ return academy[state.level]||academy.pre_beginner;
+}
+
+function levelLabel(key){return levelDefinitions[key]?.label||levelDefinitions.pre_beginner.label}
+function classifyCalibration(){
+ const history=state.calibrationHistory||[];
+ const score=state.calibrationScore||0;
+ const weak=history.filter(x=>x.result==='weak').length;
+ const adequate=history.filter(x=>x.result==='adequate').length;
+ const strong=history.filter(x=>x.result==='strong').length;
+ const highEvidence=history.filter(x=>(x.result==='strong'||x.result==='adequate')&&x.difficulty>=3).length;
+ const averageDifficulty=history.length?history.reduce((sum,x)=>sum+(x.difficulty||0),0)/history.length:0;
+ if(score>=10&&strong>=2&&highEvidence>=2&&averageDifficulty>=2.4)return'advanced';
+ if(score>=7&&strong>=1&&highEvidence>=1&&weak<=2)return'intermediate';
+ if(score>=4&&adequate+strong>=3&&weak<=3)return'beginner';
+ return'pre_beginner';
+}
+function levelChoicesHtml(){return `<div class="level-selector">${Object.entries(levelDefinitions).map(([key,item])=>`<button type="button" class="level-option ${state.level===key?'active':''}" data-level="${key}">${item.label}<small>${item.description}</small></button>`).join('')}</div>`}
+function bindLevelChoices(){document.querySelectorAll('[data-level]').forEach(btn=>btn.onclick=()=>{state.level=btn.dataset.level;state.levelManuallySelected=true;state.mission=0;state.chat=[];save();render()})}
+
+function save(){if(currentUser){state.lastActivityAt=new Date().toISOString();localStorage.setItem(stateKey(),JSON.stringify(state));const accounts=getAccounts();if(accounts[currentUser.email]){accounts[currentUser.email].lastActivityAt=state.lastActivityAt;accounts[currentUser.email].lastAcademy=state.academy;setAccounts(accounts)}}}
+let availableVoices=[];
+let voicesReady=false;
+function refreshVoices(){
+ availableVoices=window.speechSynthesis?.getVoices?.()||[];
+ voicesReady=availableVoices.length>0;
+}
+if('speechSynthesis'in window){
+ refreshVoices();
+ window.speechSynthesis.onvoiceschanged=()=>{refreshVoices()};
+}
+function speechLanguage(text,forcedLang){
+ if(forcedLang)return forcedLang;
+ return /[áéíóúãõç]|\b(eu|você|vamos|qual|agora|antes|essas|perguntas|inglês|jornada)\b/i.test(text)?'pt-BR':'en-US';
+}
+function scoreVoice(v,lang){
+ const name=(v.name||'').toLowerCase();
+ const voiceLang=(v.lang||'').toLowerCase();
+ let score=0;
+ if(voiceLang===lang.toLowerCase())score+=40;
+ else if(voiceLang.startsWith(lang.split('-')[0].toLowerCase()))score+=25;
+ if(/natural|neural|online/.test(name))score+=35;
+ const femaleNames=['jenny','aria','samantha','victoria','zira','susan','hazel','karen','moira','tessa','emma','ava','sonia','libby','michelle','female','maria','francisca','helena','sofia'];
+ const maleNames=['david','mark','daniel','george','guy','antonio','male','richard','james'];
+ if(femaleNames.some(n=>name.includes(n)))score+=30;
+ if(maleNames.some(n=>name.includes(n)))score-=60;
+ if(v.default)score-=5;
+ return score;
+}
+function pickFemaleVoice(lang){
+ refreshVoices();
+ const prefix=lang.toLowerCase().split('-')[0];
+ const candidates=availableVoices.filter(v=>(v.lang||'').toLowerCase().startsWith(prefix));
+ if(!candidates.length)return null;
+ return candidates.sort((a,b)=>scoreVoice(b,lang)-scoreVoice(a,lang))[0]||null;
+}
+function waitForVoice(lang,timeout=1800){
+ return new Promise(resolve=>{
+  const existing=pickFemaleVoice(lang);
+  if(existing){resolve(existing);return}
+  const started=Date.now();
+  const timer=setInterval(()=>{
+   const voice=pickFemaleVoice(lang);
+   if(voice||Date.now()-started>=timeout){clearInterval(timer);resolve(voice||null)}
+  },120);
+ });
+}
+function speechParts(text){return String(text).split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean)}
+function setBrandSpeaking(active){document.querySelectorAll('.brand-mark').forEach(mark=>mark.classList.toggle('is-speaking',Boolean(active)))}
+async function speak(text,onDone,forcedLang){
+ if(!state.voice||state.mode==='text'||!('speechSynthesis'in window)){setBrandSpeaking(false);onDone?.();return}
+ window.speechSynthesis.cancel();
+ setBrandSpeaking(true);
+ const parts=speechParts(text);let index=0;
+ const next=async()=>{
+  if(index>=parts.length){setBrandSpeaking(false);onDone?.();return}
+  const part=parts[index++];
+  const lang=speechLanguage(part,forcedLang);
+  const voice=await waitForVoice(lang);
+  // Never let an English calibration question fall back to a Portuguese/default voice.
+  if(forcedLang==='en-US'&&!voice){
+   statusEl.textContent='Não encontrei uma voz inglesa instalada. A pergunta continuará escrita na tela.';
+   setBrandSpeaking(false);
+   setTimeout(next,120);
+   return;
+  }
+  const u=new SpeechSynthesisUtterance(part);
+  u.lang=lang;
+  if(voice)u.voice=voice;
+  u.rate=lang==='pt-BR'?0.91:0.86;
+  u.pitch=1.04;
+  u.volume=1;
+  u.onend=()=>setTimeout(next,260);
+  u.onerror=()=>setTimeout(next,100);
+  window.speechSynthesis.speak(u);
+ };
+ next();
+}
+
+function setCurrentTask(t){
+ const value=String(t||'').trim();
+ if(!value){currentTaskTextEl.textContent='';currentTaskEl.classList.add('hidden');return}
+ currentTaskTextEl.textContent=value;currentTaskEl.classList.remove('hidden');
+}
+function keepCurrentTaskVisible(){
+ requestAnimationFrame(()=>{
+  const r=currentTaskEl.getBoundingClientRect();
+  if(r.top<8||r.bottom>window.innerHeight*.72)currentTaskEl.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+}
+function scrollChatToLatest(){requestAnimationFrame(()=>{chatEl.scrollTop=chatEl.scrollHeight})}
+function setMsg(t,h='',forcedLang){messageEl.textContent=t;helperEl.textContent=h;setCurrentTask(t);keepCurrentTaskVisible();speak(t,undefined,forcedLang)}function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+(who==='student'?'student':'teacher-bubble');d.textContent=t;chatEl.appendChild(d);scrollChatToLatest();state.chat.push({t,who});save()}
+function languageRatio(){return classifyCalibration()}
+function render(){if(state.stage==='academy'){academyViewEl.classList.remove('hidden');teacherAppEl.classList.add('hidden');return}else{academyViewEl.classList.add('hidden');teacherAppEl.classList.remove('hidden')}voiceToggleBtn.textContent=state.voice?'🔊 Voz ligada':'🔇 Voz desligada';document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));chatEl.innerHTML='';state.chat.slice(-8).forEach(x=>{const d=document.createElement('div');d.className='bubble '+(x.who==='student'?'student':'teacher-bubble');d.textContent=x.t;chatEl.appendChild(d)});reviewEl.classList.add('hidden');summaryEl.classList.add('hidden');continueBtn.classList.add('hidden');composerEl.classList.remove('hidden');
+if(state.stage==='welcome'){const academy=academyInfo();titleEl.textContent=academy.name;progressLabelEl.textContent='Boas-vindas';progressCountEl.textContent='0/6';fillEl.style.width='0%';setMsg(`Hello, ${currentUser?.displayName||'aluno'}! Bem-vindo à ${academy.name}. Eu sou sua nova teacher. Vou acompanhar você durante toda essa experiência. Primeiro, farei algumas perguntas para saber como anda o seu ${academy.welcome}. Responda da melhor forma que conseguir. Vamos começar!`);helperEl.textContent='Você pode responder falando ou escrevendo.';composerEl.classList.add('hidden');continueBtn.textContent='Começar calibragem';continueBtn.classList.remove('hidden')}
+else if(state.stage==='calibration'){titleEl.textContent='Conhecendo você';progressLabelEl.textContent='Calibragem adaptativa';progressCountEl.textContent=`${state.q+1}/6`;fillEl.style.width=`${(state.q/6)*100}%`;state.currentCalibrationQuestion=chooseCalibrationQuestion();setMsg(state.currentCalibrationQuestion,'Answer in English.','en-US');answerEl.placeholder='Answer in English...'}
+else if(state.stage==='calibrated'){titleEl.textContent='Calibragem concluída';progressLabelEl.textContent='Seu nível inicial';progressCountEl.textContent='6/6';fillEl.style.width='100%';if(!state.level||!state.levelManuallySelected)state.level=languageRatio();save();const label=levelLabel(state.level);const text=`Pelas suas respostas, acho que o melhor nível para você é: ${label}. Conforme você for praticando, seu nível muda automaticamente e a dificuldade aumenta. Você também pode mudar de nível se achar que já está pronto, ok?`;setMsg(text,'','pt-BR');const first=currentMission()[0];summaryEl.innerHTML=`<strong>Nível recomendado:</strong> ${label}<br><strong>Academy:</strong> ${academyInfo().name}<br><strong>Primeira missão:</strong> ${first.title}<br><strong>Primeiro Fundamental:</strong> ${first.fundamental} — ${first.topic}<div class="level-badge">Nível atual: ${label}</div><div style="margin-top:12px;font-size:13px;color:var(--muted)">Você pode aceitar a recomendação ou escolher outro nível:</div>${levelChoicesHtml()}`;summaryEl.classList.remove('hidden');composerEl.classList.add('hidden');continueBtn.textContent='Começar missão neste nível';continueBtn.classList.remove('hidden');setTimeout(bindLevelChoices,0)}
+else if(state.stage==='mission'){const mission=currentMission();const step=mission[state.mission];titleEl.textContent=step.title;progressLabelEl.textContent=`Fundamental ${state.mission+1} de ${mission.length} • ${levelLabel(state.level)}`;progressCountEl.textContent=`${state.mission+1}/${mission.length}`;fillEl.style.width=`${(state.mission/mission.length)*100}%`;setMsg(step.text,`Fundamental: ${step.fundamental} • ${step.topic}`,'en-US');answerEl.placeholder='Responda em inglês...';summaryEl.innerHTML=`<div style="padding:12px;border-radius:14px;background:#f4f8ff;border:1px solid #d9e6ff"><strong style="color:var(--blue)">🎯 Fundamental ${state.mission+1}: ${step.fundamental}</strong><br><span style="font-size:13px;color:var(--muted)">${step.topic}</span><div style="margin-top:8px"><strong>Hoje você vai aprender:</strong><br>${step.goal}</div></div><div style="margin-top:12px"><strong>Nível atual:</strong> ${levelLabel(state.level)}</div><div style="margin-top:8px;font-size:12px;color:var(--muted)">Acha que está pronto para outro nível? Escolha abaixo.</div>${levelChoicesHtml()}`;summaryEl.classList.remove('hidden');setTimeout(bindLevelChoices,0)}
+else if(state.stage==='done'){const mission=currentMission();const completed=mission.map((step,i)=>`<div style="margin:7px 0;padding:9px 11px;border-radius:12px;background:#f5fbf8;border:1px solid #cfe9dc"><strong style="color:#167c52">✓ Fundamental ${i+1}: ${step.fundamental}</strong><br><span style="font-size:12px;color:var(--muted)">${step.topic}</span></div>`).join('');titleEl.textContent='Missão concluída';progressLabelEl.textContent=`Fundamentals concluídos • ${levelLabel(state.level)}`;progressCountEl.textContent='4/4';fillEl.style.width='100%';setMsg(`Parabéns! Você concluiu os quatro Fundamentals desta missão no nível ${levelLabel(state.level)}. Agora está pronto para o próximo desafio.`);summaryEl.innerHTML=`<strong>Fundamentals conquistados:</strong>${completed}<div style="margin-top:10px"><strong>Próximo foco:</strong> ${academyInfo().nextFocus}.</div><div style="margin-top:12px">${levelChoicesHtml()}</div>`;summaryEl.classList.remove('hidden');composerEl.classList.add('hidden');reviewEl.classList.remove('hidden');setCurrentTask('');setTimeout(bindLevelChoices,0)}
+}
+document.querySelectorAll('[data-academy]').forEach(btn=>btn.onclick=()=>{
+ const academy=btn.dataset.academy;
+ const preferences={voice:state.voice,mode:state.mode};
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(stateKeyFor(academy))||'null')}catch{}
+ state=saved?{...defaultState(),...saved,academy}:{...defaultState(),academy,stage:'welcome',...preferences};
+ const calibrationIsCurrent=state.calibrationVersion===CALIBRATION_VERSION&&(state.calibrationHistory||[]).length===6;
+ if(state.stage!=='welcome'&&!calibrationIsCurrent){
+  state={...defaultState(),academy,stage:'welcome',...preferences};
+ }
+ save();
+ render();
+});
+continueBtn.onclick=()=>{if(state.stage==='welcome'){state.stage='calibration';state.q=0;state.answers=[];state.calibrationDifficulty=1;state.calibrationScore=0;state.calibrationHistory=[];state.calibrationMomentum=0;state.level=null;state.levelManuallySelected=false;state.calibrationVersion=0}else if(state.stage==='calibrated'){state.stage='mission';state.mission=0;state.chat=[]}save();render()};
+function submit(){const v=answerEl.value.trim();if(!v){statusEl.textContent='Escreva uma resposta ou use o microfone.';return}statusEl.textContent='';addBubble(v,'student');answerEl.value='';keepCurrentTaskVisible();if(state.stage==='calibration'){
+ state.answers.push(v);
+ const result=updateCalibration(v,state.currentCalibrationQuestion||chooseCalibrationQuestion());
+ const reaction=chooseBackchannel(result);
+ const useBackchannel=shouldUseBackchannel();
+ if(useBackchannel)addBubble(reaction,'teacher');
+ const advance=()=>setTimeout(render,useBackchannel?180:80);
+ if(state.q<5){state.q++;save();if(useBackchannel)speak(reaction,advance,'en-US');else advance()}
+ else{state.stage='calibrated';state.calibrationVersion=CALIBRATION_VERSION;save();if(useBackchannel)speak(reaction,advance,'en-US');else advance()}
+}else if(state.stage==='mission'){const mission=currentMission();const step=mission[state.mission];const ok=step.expect.some(x=>v.toLowerCase().includes(x));const reply=ok?'Mm-hm. You completed this Fundamental. Let us continue.':'Try again using the Fundamental shown on the screen. You can do it.';addBubble(reply,'teacher');speak(reply,undefined,'en-US');if(ok||v.length>12){if(state.mission<mission.length-1){state.mission++;save();setTimeout(render,700)}else{state.stage='done';save();setTimeout(render,700)}}}}
+sendBtn.onclick=submit;answerEl.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+voiceToggleBtn.onclick=()=>{state.voice=!state.voice;save();if(!state.voice && 'speechSynthesis' in window){window.speechSynthesis.cancel();setBrandSpeaking(false)}render()};document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;state.voice=b.dataset.mode!=='text';save();render()});
+micBtn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){statusEl.textContent='O microfone não é compatível neste navegador. Use Edge ou Chrome, ou responda por texto.';return}const r=new SR();r.lang=(state.stage==='mission'||state.stage==='calibration')?'en-US':'pt-BR';r.interimResults=false;statusEl.textContent='Ouvindo…';r.onresult=e=>{answerEl.value=e.results[0][0].transcript;statusEl.textContent='Entendi. Você pode revisar e enviar.'};r.onerror=()=>statusEl.textContent='Não consegui ouvir. Verifique a permissão do microfone ou responda por texto.';r.onend=()=>{if(statusEl.textContent==='Ouvindo…')statusEl.textContent='Escuta encerrada.'};r.start()};
+
+
+const SUPABASE_URL='https://xxalgpweuqitztxkwini.supabase.co';
+const SUPABASE_KEY='sb_publishable_AafBNaIq_bfqWSQMQYyTbQ_hu35lcOx';
+const socialSupabase=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let socialSession=null,roomsChannel=null,messagesChannel=null,forumChannel=null,remoteRooms=[];
+async function ensureSocialSession(){
+ if(!socialSupabase)throw new Error('Biblioteca Supabase não carregou.');
+ if(socialSession)return socialSession;
+ const {data:{session},error}=await socialSupabase.auth.getSession();
+ if(error)throw error;
+ if(session){socialSession=session;return session}
+ const result=await socialSupabase.auth.signInAnonymously();
+ if(result.error)throw result.error;
+ socialSession=result.data.session;return socialSession;
+}
+function normalizeCommunityPayload(data){
+ return {posts:data?.posts||[],comments:data?.comments||[],messages:[],rooms:[],reports:data?.reports||[],blocked:data?.blocked||{}};
+}
+async function pullForumCloud(){
+ try{
+  await ensureSocialSession();
+  const academy=academyCommunityKey();
+  const {data,error}=await socialSupabase.from('community_state').select('payload').eq('academy',academy).maybeSingle();
+  if(error)throw error;
+  if(data?.payload){localStorage.setItem(COMMUNITY_KEY,JSON.stringify(normalizeCommunityPayload(data.payload)));renderForum();renderBlocked()}
+ }catch(e){console.warn('Fórum online:',e);communityCloudStatus.textContent='Fórum local; salas continuam online';}
+}
+function pushForumCloud(data){
+ ensureSocialSession().then(()=>socialSupabase.from('community_state').upsert({academy:academyCommunityKey(),payload:normalizeCommunityPayload(data),updated_at:new Date().toISOString()},{onConflict:'academy'})).then(({error})=>{if(error)console.warn(error)}).catch(e=>console.warn(e));
+}
+function subscribeForumCloud(){
+ if(!socialSupabase)return;
+ if(forumChannel)socialSupabase.removeChannel(forumChannel);
+ const academy=academyCommunityKey();
+ forumChannel=socialSupabase.channel('forum-'+academy).on('postgres_changes',{event:'*',schema:'public',table:'community_state',filter:`academy=eq.${academy}`},payload=>{
+   if(payload.new?.payload){localStorage.setItem(COMMUNITY_KEY,JSON.stringify(normalizeCommunityPayload(payload.new.payload)));renderForum();renderBlocked()}
+ }).subscribe();
+}
+async function loadRemoteRooms(){
+ await ensureSocialSession();
+ const {data,error}=await socialSupabase.from('rooms').select('*').eq('academy',academyCommunityKey()).eq('closed',false).gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});
+ if(error)throw error;
+ remoteRooms=data||[];renderRooms();
+}
+function subscribeRooms(){
+ if(roomsChannel)socialSupabase.removeChannel(roomsChannel);
+ roomsChannel=socialSupabase.channel('rooms-'+academyCommunityKey()).on('postgres_changes',{event:'*',schema:'public',table:'rooms'},()=>loadRemoteRooms().catch(showCommunityError)).subscribe();
+}
+async function loadRemoteMessages(){
+ if(!activeRoomId)return;
+ const {data,error}=await socialSupabase.from('room_messages').select('*').eq('room_id',activeRoomId).order('created_at',{ascending:true});
+ if(error)throw error;
+ renderRemoteMessages(data||[]);
+}
+function subscribeMessages(){
+ if(messagesChannel)socialSupabase.removeChannel(messagesChannel);
+ if(!activeRoomId)return;
+ messagesChannel=socialSupabase.channel('messages-'+activeRoomId).on('postgres_changes',{event:'*',schema:'public',table:'room_messages',filter:`room_id=eq.${activeRoomId}`},()=>loadRemoteMessages().catch(showCommunityError)).subscribe();
+}
+function showCommunityError(error){
+ console.error(error);communityCloudStatus.textContent='Erro online: '+(error?.message||error);
+}
+const COMMUNITY_KEY='myteacher_community_v1';
+const ROOM_DEFS=[
+ {id:'introductions',name:'Apresentações',description:'Conheça outros alunos e pratique apresentações.',system:true,capacity:20,level:'all',englishOnly:false},
+ {id:'beginners',name:'Prática para iniciantes',description:'Frases curtas, ritmo tranquilo e ajuda mútua.',system:true,capacity:20,level:'beginner',englishOnly:false},
+ {id:'work',name:'Inglês profissional',description:'Situações de trabalho das Academies.',system:true,capacity:20,level:'all',englishOnly:true},
+ {id:'free',name:'Conversa livre',description:'Temas do cotidiano em inglês.',system:true,capacity:20,level:'all',englishOnly:false}
+];
+let activeRoomId=null;
+function getCommunityData(){
+ try{return JSON.parse(localStorage.getItem(COMMUNITY_KEY))||{posts:[],comments:[],rooms:[],messages:[],reports:[],blocked:{}}}
+ catch{return{posts:[],comments:[],rooms:[],messages:[],reports:[],blocked:{}}}
+}
+function saveCommunityData(data){localStorage.setItem(COMMUNITY_KEY,JSON.stringify(data));pushForumCloud(data)}
+function communityUserName(){return currentUser?.displayName||currentUser?.name||'Aluno'}
+function academyCommunityKey(){return state.academy||'conversation'}
+function blockedUsers(){const d=getCommunityData();return d.blocked[currentUser?.email]||[]}
+function containsPersonalData(value){
+ return /(\b\d{8,}\b|@|https?:\/\/|www\.|cpf|senha|password|whatsapp|telefone|endereço|endereco)/i.test(value||'');
+}
+function socialAllowed(){
+ const accounts=getAccounts();const account=accounts[currentUser?.email];
+ return account?.socialAccess!==false;
+}
+function setSocialAllowed(value){
+ const accounts=getAccounts();if(!accounts[currentUser.email])return;
+ accounts[currentUser.email].socialAccess=!!value;saveAccounts(accounts);
+}
+async function openCommunity(){
+ if(!socialAllowed()){alert('O acesso social está desativado para esta conta.');return}
+ teacherAppEl.classList.add('hidden');academyViewEl.classList.add('hidden');supervisorViewEl.classList.add('hidden');
+ communityViewEl.classList.remove('hidden');
+ communityTitleEl.textContent=`Comunidade — ${academyInfo().name}`;
+ socialAccessToggle.checked=socialAllowed();
+ onlineCount.textContent='Conectando...';communityCloudStatus.textContent='Conectando ao Supabase...';
+ showCommunityTab('forum');renderForum();renderBlocked();
+ try{
+   await ensureSocialSession();
+   communityCloudStatus.textContent='Online e sincronizado';onlineCount.textContent='Comunidade online';
+   await pullForumCloud();subscribeForumCloud();
+   await loadRemoteRooms();subscribeRooms();
+ }catch(e){showCommunityError(e);onlineCount.textContent='Modo local parcial'}
+}
+function closeCommunity(){if(roomsChannel)socialSupabase.removeChannel(roomsChannel);if(messagesChannel)socialSupabase.removeChannel(messagesChannel);if(forumChannel)socialSupabase.removeChannel(forumChannel);roomsChannel=messagesChannel=forumChannel=null;communityViewEl.classList.add('hidden');teacherAppEl.classList.remove('hidden')}
+function showCommunityTab(tab){
+ const map={forum:[forumPanel,forumTab],rooms:[roomsPanel,roomsTab],safety:[safetyPanel,safetyTab]};
+ [forumPanel,roomsPanel,safetyPanel].forEach(x=>x.classList.add('hidden'));
+ [forumTab,roomsTab,safetyTab].forEach(x=>x.classList.remove('active'));
+ map[tab][0].classList.remove('hidden');map[tab][1].classList.add('active');
+}
+function renderForum(){
+ const d=getCommunityData(),blocked=blockedUsers();
+ d.comments=d.comments||[];
+ const posts=d.posts.filter(p=>p.academy===academyCommunityKey()&&!blocked.includes(p.authorEmail)).sort((a,b)=>b.createdAt-a.createdAt);
+ forumList.innerHTML=posts.length?'':'<div class="supervisor-empty">Ainda não há publicações nesta Academy.</div>';
+
+ posts.forEach(p=>{
+  const comments=d.comments.filter(c=>c.postId===p.id&&!blocked.includes(c.authorEmail)).sort((a,b)=>a.createdAt-b.createdAt);
+  const roots=comments.filter(c=>!c.parentId);
+  const card=document.createElement('article');
+  card.className='post-card';
+  card.innerHTML=`
+   <div class="post-meta">${p.authorName} · ${new Date(p.createdAt).toLocaleString('pt-BR')}</div>
+   <strong>${p.title}</strong>
+   <p>${p.body}</p>
+   <div class="thread-count">${comments.length} ${comments.length===1?'resposta':'respostas'}</div>
+   <div class="post-actions">
+    <button data-like="${p.id}">👍 ${p.likes||0}</button>
+    <button class="reply-toggle" data-comment-post="${p.id}">Comentar</button>
+    <button data-report="${p.id}">Denunciar</button>
+    ${p.authorEmail!==currentUser.email?`<button data-block="${p.authorEmail}">Bloquear</button>`:''}
+   </div>
+   <form class="comment-form hidden" data-comment-form="${p.id}">
+    <textarea maxlength="400" placeholder="Escreva um comentário"></textarea>
+    <button class="btn primary" type="submit">Publicar comentário</button>
+   </form>
+   <div class="comment-thread" data-thread="${p.id}"></div>
+  `;
+  forumList.appendChild(card);
+
+  const thread=card.querySelector(`[data-thread="${p.id}"]`);
+  const renderComment=(comment,depth=0)=>{
+    const el=document.createElement('div');
+    el.className=`comment-card ${depth===1?'reply':depth>=2?'replica':''}`;
+    el.innerHTML=`
+      <div class="message-meta">${comment.authorName} · ${new Date(comment.createdAt).toLocaleString('pt-BR')}</div>
+      <div class="comment-body">${comment.body}</div>
+      <div class="message-actions">
+       ${depth<2?`<button data-reply-comment="${comment.id}" data-post="${p.id}">${depth===0?'Responder':'Replicar'}</button>`:''}
+       <button data-report-comment="${comment.id}">Denunciar</button>
+       ${comment.authorEmail!==currentUser.email?`<button data-block-comment="${comment.authorEmail}">Bloquear</button>`:''}
+      </div>
+      ${depth<2?`<form class="comment-form hidden" data-reply-form="${comment.id}">
+        <textarea maxlength="400" placeholder="${depth===0?'Escreva uma resposta':'Escreva uma réplica'}"></textarea>
+        <button class="btn primary" type="submit">${depth===0?'Publicar resposta':'Publicar réplica'}</button>
+      </form>`:''}
+    `;
+    thread.appendChild(el);
+
+    if(depth<2){
+      el.querySelector(`[data-reply-comment="${comment.id}"]`)?.addEventListener('click',()=>{
+        el.querySelector(`[data-reply-form="${comment.id}"]`).classList.toggle('hidden');
+      });
+      el.querySelector(`[data-reply-form="${comment.id}"]`)?.addEventListener('submit',e=>{
+        e.preventDefault();
+        const area=e.currentTarget.querySelector('textarea');
+        addForumComment(p.id,area.value,comment.id);
+        area.value='';
+      });
+    }
+    el.querySelector(`[data-report-comment="${comment.id}"]`)?.addEventListener('click',()=>reportContent('comment',comment.id));
+    el.querySelector(`[data-block-comment]`)?.addEventListener('click',e=>blockUser(e.currentTarget.dataset.blockComment));
+
+    comments.filter(c=>c.parentId===comment.id).forEach(child=>renderComment(child,depth+1));
+  };
+  roots.forEach(root=>renderComment(root,0));
+ });
+
+ forumList.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const d=getCommunityData(),p=d.posts.find(x=>x.id===b.dataset.like);if(p){p.likes=(p.likes||0)+1;saveCommunityData(d);renderForum()}});
+ forumList.querySelectorAll('[data-comment-post]').forEach(b=>b.onclick=()=>forumList.querySelector(`[data-comment-form="${b.dataset.commentPost}"]`).classList.toggle('hidden'));
+ forumList.querySelectorAll('[data-comment-form]').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();
+  const postId=e.currentTarget.dataset.commentForm;
+  const area=e.currentTarget.querySelector('textarea');
+  addForumComment(postId,area.value,null);
+  area.value='';
+ });
+ forumList.querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>reportContent('post',b.dataset.report));
+ forumList.querySelectorAll('[data-block]').forEach(b=>b.onclick=()=>blockUser(b.dataset.block));
+}
+
+function addForumComment(postId,body,parentId=null){
+ const value=String(body||'').trim();
+ if(!value)return;
+ if(containsPersonalData(value)){alert('Remova dados pessoais, links, telefone, senha ou endereço.');return}
+ const d=getCommunityData();d.comments=d.comments||[];
+ d.comments.push({
+  id:crypto.randomUUID?.()||String(Date.now()),
+  postId,parentId,
+  academy:academyCommunityKey(),
+  authorEmail:currentUser.email,
+  authorName:communityUserName(),
+  body:value,
+  createdAt:Date.now()
+ });
+ saveCommunityData(d);renderForum();
+}
+function reportContent(type,id){
+ const reason=prompt('Por que você está denunciando este conteúdo?');
+ if(!reason)return;
+ const d=getCommunityData();d.reports.push({id:crypto.randomUUID?.()||String(Date.now()),type,targetId:id,reason,reporter:currentUser.email,createdAt:Date.now()});saveCommunityData(d);
+ alert('Denúncia enviada para moderação.');
+}
+function blockUser(email){
+ if(!confirm('Bloquear este usuário? Você não verá mais as publicações dele.'))return;
+ const d=getCommunityData();d.blocked[currentUser.email]=Array.from(new Set([...(d.blocked[currentUser.email]||[]),email]));saveCommunityData(d);renderForum();renderBlocked();
+}
+function unblockUser(email){
+ const d=getCommunityData();d.blocked[currentUser.email]=(d.blocked[currentUser.email]||[]).filter(x=>x!==email);saveCommunityData(d);renderBlocked();renderForum();
+}
+function renderBlocked(){
+ const list=blockedUsers();blockedList.innerHTML=list.length?'':'<div class="supervisor-empty">Nenhum usuário bloqueado.</div>';
+ list.forEach(email=>{const c=document.createElement('div');c.className='message-card blocked';c.innerHTML=`<span>${email}</span> <button class="btn secondary" data-unblock="${email}">Desbloquear</button>`;blockedList.appendChild(c)});
+ blockedList.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=()=>unblockUser(b.dataset.unblock));
+}
+function availableRooms(){return remoteRooms}
+function renderRooms(){
+ roomList.innerHTML='';
+ if(!remoteRooms.length){roomList.innerHTML='<div class="supervisor-empty">Nenhuma sala ativa nesta Academy. Crie a primeira.</div>';return}
+ remoteRooms.forEach(r=>{
+  const c=document.createElement('article');c.className='room-card';
+  const isHost=r.host_id===socialSession?.user?.id;
+  c.innerHTML=`
+   <div class="room-header"><div><strong>${r.name}</strong><p>Sala criada por ${r.host_name}</p></div>${isHost?'<span class="room-tag">Você é o host</span>':''}</div>
+   <div class="room-meta"><span class="room-tag">${r.level==='all'?'Todos os níveis':levelLabel(r.level)}</span><span class="room-tag">${r.capacity} vagas</span>${r.english_only?'<span class="room-tag">English only</span>':''}<span class="room-tag">Tempo real</span></div>
+   <div class="room-expiry">Expira ${new Date(r.expires_at).toLocaleString('pt-BR')}</div>
+   <button class="btn secondary" data-room="${r.id}">Entrar na sala</button>
+   ${isHost?`<div class="host-actions"><button data-close-room="${r.id}">Encerrar sala</button></div>`:''}`;
+  roomList.appendChild(c)
+ });
+ roomList.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>enterRoom(b.dataset.room));
+ roomList.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>closeOwnedRoom(b.dataset.closeRoom));
+}
+async function roomsCreatedToday(){
+ const session=await ensureSocialSession();const start=new Date();start.setHours(0,0,0,0);
+ const {count,error}=await socialSupabase.from('rooms').select('*',{count:'exact',head:true}).eq('host_id',session.user.id).gte('created_at',start.toISOString());
+ if(error)throw error;return count||0;
+}
+async function closeOwnedRoom(id){
+ const room=remoteRooms.find(r=>r.id===id);if(!room||room.host_id!==socialSession?.user?.id)return;
+ if(!confirm('Encerrar esta sala agora?'))return;
+ const {error}=await socialSupabase.from('rooms').update({closed:true}).eq('id',id);if(error)return showCommunityError(error);
+ if(activeRoomId===id)leaveRoom();await loadRemoteRooms();
+}
+createRoomForm.onsubmit=async e=>{
+ e.preventDefault();
+ const name=roomNameInput.value.trim();if(!name){alert('Digite um nome para a sala.');return}
+ if(containsPersonalData(name)){alert('Remova dados pessoais do nome da sala.');return}
+ try{
+  communityCloudStatus.textContent='Criando sala...';
+  const session=await ensureSocialSession();
+  if(await roomsCreatedToday()>=2){communityCloudStatus.textContent='Limite de duas salas por dia atingido.';return}
+  const duration=Number(roomDurationInput.value);
+  const {error}=await socialSupabase.from('rooms').insert({academy:academyCommunityKey(),name,level:roomLevelInput.value,capacity:Number(roomCapacityInput.value),english_only:roomEnglishOnlyInput.checked,host_id:session.user.id,host_name:communityUserName(),expires_at:new Date(Date.now()+duration*60000).toISOString(),closed:false});
+  if(error)throw error;
+  roomNameInput.value='';roomEnglishOnlyInput.checked=false;communityCloudStatus.textContent='Sala criada com sucesso.';await loadRemoteRooms();
+ }catch(error){showCommunityError(error)}
+};
+async function enterRoom(id){
+ activeRoomId=id;roomList.classList.add('hidden');activeRoom.classList.remove('hidden');
+ activeRoomTitle.textContent=remoteRooms.find(r=>r.id===id)?.name||'Sala';
+ try{await loadRemoteMessages();subscribeMessages()}catch(e){showCommunityError(e)}
+}
+function leaveRoom(){if(messagesChannel)socialSupabase.removeChannel(messagesChannel);messagesChannel=null;activeRoomId=null;activeRoom.classList.add('hidden');roomList.classList.remove('hidden')}
+function renderRemoteMessages(msgs){
+ const blocked=blockedUsers();const room=remoteRooms.find(r=>r.id===activeRoomId);const isHost=room?.host_id===socialSession?.user?.id;
+ const visible=msgs.filter(m=>!blocked.includes(m.author_name));
+ roomMessages.innerHTML=visible.length?'':'<div class="supervisor-empty">Seja o primeiro a conversar nesta sala.</div>';
+ visible.forEach(m=>{const c=document.createElement('div');c.className='message-card';c.innerHTML=`<div class="message-meta">${m.author_name} · ${new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div><div>${m.body}</div><div class="message-actions"><button data-report-message="${m.id}">Denunciar</button>${isHost&&m.author_id!==socialSession?.user?.id?`<button data-remove-message="${m.id}">Remover</button>`:''}</div>`;roomMessages.appendChild(c)});
+ roomMessages.querySelectorAll('[data-report-message]').forEach(b=>b.onclick=()=>reportContent('message',b.dataset.reportMessage));
+ roomMessages.querySelectorAll('[data-remove-message]').forEach(b=>b.onclick=async()=>{const {error}=await socialSupabase.from('room_messages').delete().eq('id',b.dataset.removeMessage);if(error)showCommunityError(error);else loadRemoteMessages()});
+}
+postForm.onsubmit=e=>{
+ e.preventDefault();const title=postTitle.value.trim(),body=postBody.value.trim();
+ if(!title||!body){alert('Preencha o título e a mensagem.');return}
+ if(containsPersonalData(title+' '+body)){alert('Remova dados pessoais, links, telefone, senha ou endereço antes de publicar.');return}
+ const d=getCommunityData();d.posts.push({id:crypto.randomUUID?.()||String(Date.now()),academy:academyCommunityKey(),authorEmail:currentUser.email,authorName:communityUserName(),title,body,likes:0,createdAt:Date.now()});saveCommunityData(d);
+ postTitle.value='';postBody.value='';renderForum();
+};
+roomMessageForm.onsubmit=async e=>{
+ e.preventDefault();const body=roomMessage.value.trim();if(!body||!activeRoomId)return;
+ if(containsPersonalData(body)){alert('Remova dados pessoais, links, telefone, senha ou endereço.');return}
+ try{
+  const session=await ensureSocialSession();
+  const {error}=await socialSupabase.from('room_messages').insert({room_id:activeRoomId,author_id:session.user.id,author_name:communityUserName(),body});
+  if(error)throw error;roomMessage.value='';await loadRemoteMessages();
+ }catch(error){showCommunityError(error)}
+};
+communityBtn.onclick=openCommunity;closeCommunityBtn.onclick=closeCommunity;
+forumTab.onclick=()=>showCommunityTab('forum');roomsTab.onclick=()=>{showCommunityTab('rooms');loadRemoteRooms().catch(showCommunityError)};safetyTab.onclick=()=>showCommunityTab('safety');
+leaveRoomBtn.onclick=leaveRoom;
+socialAccessToggle.onchange=()=>setSocialAllowed(socialAccessToggle.checked);
+
+focusTaskBtn.onclick=keepCurrentTaskVisible;changeAcademyBtn.onclick=()=>{
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ state={...defaultState(),stage:'academy',academy:null,voice:state.voice,mode:state.mode};
+ render();
+};
+resetBtn.onclick=()=>{if(confirm('Deseja apagar o progresso desta Academy e recomeçar?')){localStorage.removeItem(stateKey());const academy=state.academy;state={...defaultState(),academy,stage:'welcome'};render()}};
+submitReviewBtn.onclick=()=>{const vals=[r1El.value,r2El.value,r4El.value].map(Number);if(vals.some(v=>!v)){reviewResultEl.textContent='Preencha clareza, Teacher e vontade de continuar.';reviewResultEl.classList.remove('hidden');return}const avg=vals.reduce((a,b)=>a+b,0)/vals.length;const ready=avg>=4&&Math.min(...vals)>=3;const reviewData={clarity:+r1El.value,teacher:+r2El.value,voice:+r3El.value,return:+r4El.value,doubt:doubtEl.value,best:bestEl.value,at:new Date().toISOString(),ready};localStorage.setItem('myteacher_founder_review',JSON.stringify(reviewData));reviewResultEl.innerHTML=ready?'<strong style="color:#167c52">Experiência aprovada.</strong><br>A experiência principal foi aprovada no teste do fundador.':'<strong style="color:#a85c13">Esta experiência precisa de ajustes.</strong><br>Revise os pontos com notas abaixo de 4.';reviewResultEl.classList.remove('hidden')};
+showRegisterBtn.onclick=()=>showAuth('register');
+showLoginBtn.onclick=()=>showAuth('login');
+backFromRegisterBtn.onclick=()=>showAuth();
+backFromLoginBtn.onclick=()=>showAuth();
+document.querySelectorAll('[data-role]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('active',x===btn));$('#regRole').value=btn.dataset.role;$('#orgLabel').classList.toggle('hidden',btn.dataset.role!=='supervisor')});
+refreshSupervisorBtn.onclick=renderSupervisorDashboard;
+linkSupervisorBtn.onclick=()=>{const code=supervisorCodeInputEl.value.trim().toUpperCase();const supervisor=accountBySupervisorCode(code);if(!supervisor){linkSupervisorStatusEl.textContent='Código não encontrado neste ambiente.';return}const accounts=getAccounts();const student=accounts[currentUser.email];student.supervisorCodes=Array.from(new Set([...(student.supervisorCodes||[]),code]));accounts[currentUser.email]=student;setAccounts(accounts);currentUser=student;linkSupervisorStatusEl.style.color='#167c52';linkSupervisorStatusEl.textContent=`Vinculado a ${supervisor.organization||supervisor.displayName}.`;};
+registerFormEl.addEventListener('submit',async e=>{
+  e.preventDefault();registerErrorEl.textContent='';
+  const name=$("#regName").value.trim(),displayName=$("#regDisplay").value.trim(),email=normalizeEmail($("#regEmail").value),password=$("#regPassword").value,confirm=$("#regConfirm").value,role=$("#regRole").value||'student',organization=$("#regOrganization").value.trim();
+  if(!name||!displayName||!email){registerErrorEl.textContent='Preencha todos os campos.';return}
+  if(password.length<6){registerErrorEl.textContent='A senha deve ter pelo menos 6 caracteres.';return}
+  if(password!==confirm){registerErrorEl.textContent='As senhas não são iguais.';return}
+  if(!$("#regTerms").checked){registerErrorEl.textContent='Aceite os termos para continuar.';return}
+  const accounts=getAccounts();if(accounts[email]){registerErrorEl.textContent='Já existe uma conta com este e-mail.';return}
+  const user={name,displayName,email,role,organization,passwordHash:await hashPassword(password),createdAt:new Date().toISOString(),supervisorCode:role==='supervisor'?generateSupervisorCode():null,supervisorCodes:[]};accounts[email]=user;setAccounts(accounts);localStorage.setItem('myteacher_session',JSON.stringify({email}));enterApp(user);
+});
+loginFormEl.addEventListener('submit',async e=>{
+  e.preventDefault();loginErrorEl.textContent='';const email=normalizeEmail($("#loginEmail").value),password=$("#loginPassword").value;const user=getAccounts()[email];
+  if(!user||user.passwordHash!==await hashPassword(password)){loginErrorEl.textContent='E-mail ou senha incorretos.';return}
+  localStorage.removeItem('myteacher_session');sessionStorage.removeItem('myteacher_session');const storage=$("#rememberMe").checked?localStorage:sessionStorage;storage.setItem('myteacher_session',JSON.stringify({email}));enterApp(user);
+});
+forgotPasswordBtn.onclick=async()=>{const email=normalizeEmail($("#loginEmail").value);if(!email){loginErrorEl.textContent='Digite seu e-mail primeiro.';return}const accounts=getAccounts(),user=accounts[email];if(!user){loginErrorEl.textContent='Não encontramos uma conta com este e-mail.';return}const temp=prompt('Crie uma nova senha com pelo menos 6 caracteres:');if(!temp)return;if(temp.length<6){loginErrorEl.textContent='A nova senha precisa ter pelo menos 6 caracteres.';return}user.passwordHash=await hashPassword(temp);accounts[email]=user;setAccounts(accounts);loginErrorEl.style.color='#167c52';loginErrorEl.textContent='Senha alterada. Agora você já pode entrar.'};
+logoutBtn.onclick=()=>{localStorage.removeItem('myteacher_session');sessionStorage.removeItem('myteacher_session');currentUser=null;showAuth('login')};
+const brandSplashEl=document.getElementById('brandSplash');
+function finishBrandSplash(){
+  clearTimeout(window.__myTeacherSplashFailsafe);
+  if(!brandSplashEl){restoreSession();return}
+  brandSplashEl.classList.add('is-leaving');
+  setTimeout(()=>{brandSplashEl.remove();restoreSession()},680);
+}
+setTimeout(finishBrandSplash,7500);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+<div id="onlineError" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;background:#fff1f0;border:1px solid #f3b7b1;color:#b42318;padding:12px;border-radius:12px;z-index:99999"></div><script>window.addEventListener("unhandledrejection",e=>{const x=document.getElementById("onlineError");if(x){x.style.display="block";x.textContent="Erro online: "+(e.reason?.message||e.reason||"erro desconhecido")}})</script></body></html>
