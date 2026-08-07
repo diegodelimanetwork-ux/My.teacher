@@ -116,6 +116,7 @@
 .community-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
 .community-panel h2{margin:0 0 6px}
 .community-list{display:grid;gap:10px;margin-top:14px}
+#roomMessages{max-height:52vh;overflow-y:auto;scroll-behavior:smooth;padding-right:3px;overscroll-behavior:contain}
 .post-card,.room-card,.message-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}
 .post-meta,.message-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
 .post-actions,.message-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -126,6 +127,15 @@
 .safety-note{background:#fff8e8;border:1px solid #f3d89b;border-radius:12px;padding:11px;font-size:12px;color:#7a4b00;margin-top:12px}
 .online-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;background:#edf9f3;color:#167c52;font-size:11px;font-weight:800}
 .online-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.mention-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:#fff;color:var(--accent2);font-size:11px;font-weight:800;cursor:pointer;margin-left:6px}
+.mention-pill.has-mentions{background:#fff7dc;border-color:#f1cf69;color:#7a5a00}
+.mention-highlight{background:#fff1a8;border-radius:5px;padding:1px 3px;font-weight:800}
+.ai-practice-card{border:1px solid #cfd6ff;background:linear-gradient(180deg,#f8f9ff,#f3f5ff);border-radius:14px;padding:14px;margin:12px 0}
+.ai-chat{max-height:38vh;overflow-y:auto;display:grid;gap:8px;margin:10px 0}
+.ai-bubble{padding:10px 12px;border-radius:13px;max-width:88%;line-height:1.4}
+.ai-bubble.ai{background:#eef0ff}.ai-bubble.me{background:#eaf7ef;margin-left:auto}
+.audio-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.recording{background:#ffe8e8!important;color:#a51d1d!important}.audio-message audio{width:min(280px,100%);height:38px}
+
 .community-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .blocked{opacity:.5;filter:grayscale(.3)}
 
@@ -240,7 +250,7 @@ window.addEventListener('error',function(event){
     <div>
       <div class="eyebrow">Comunidade</div>
       <h2 id="communityTitle">Comunidade da Academy</h2>
-      <div class="online-pill"><span class="online-dot"></span><span id="onlineCount">Conectando...</span></div><div id="communityCloudStatus" class="helper">Conectando ao Supabase...</div>
+      <div><span class="online-pill"><span class="online-dot"></span><span id="onlineCount">Conectando...</span></span><button id="mentionBadge" class="mention-pill" type="button" title="Menções">🔔 <span id="mentionCount">0</span></button></div><div id="communityCloudStatus" class="helper">Conectando ao Supabase...</div>
     </div>
     <button id="closeCommunity" class="btn secondary" type="button">Voltar às aulas</button>
   </div>
@@ -289,14 +299,31 @@ window.addEventListener('error',function(event){
     <button class="btn primary" type="submit">Criar sala</button>
   </form>
 </div>
+<div id="aiPracticeCard" class="ai-practice-card hidden">
+  <strong>🤖 Nenhum outro aluno online?</strong>
+  <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">Pratique com um Aluno IA que adapta a conversa ao seu nível atual.</p>
+  <button id="startAiPractice" class="btn secondary" type="button">Conversar com Aluno IA</button>
+  <div id="aiPracticeBox" class="hidden">
+    <div id="aiChat" class="ai-chat"></div>
+    <form id="aiMessageForm" class="community-form">
+      <input id="aiMessage" maxlength="240" placeholder="Escreva em inglês para o Aluno IA">
+      <button class="btn primary" type="submit">Enviar</button>
+    </form>
+    <button id="stopAiPractice" class="btn secondary" type="button">Encerrar prática</button>
+  </div>
+</div>
 <div id="roomList" class="community-list"></div>
 
     <div id="activeRoom" class="hidden">
       <h3 id="activeRoomTitle"></h3>
       <div id="roomMessages" class="community-list"></div>
       <form id="roomMessageForm" class="community-form">
-        <input id="roomMessage" maxlength="240" placeholder="Escreva uma mensagem para a sala">
-        <button class="btn primary" type="submit">Enviar para a sala</button>
+        <input id="roomMessage" maxlength="240" placeholder="Escreva uma mensagem para a sala (use @Nome para mencionar)">
+        <div class="audio-tools">
+          <button class="btn primary" type="submit">Enviar para a sala</button>
+          <button id="recordAudioBtn" class="btn secondary" type="button">🎤 Gravar áudio</button>
+          <span id="audioStatus" class="helper"></span>
+        </div>
       </form>
       <button id="leaveRoom" class="btn secondary" type="button">Sair da sala</button>
     </div>
@@ -386,6 +413,7 @@ const roomList=$("#roomList"),activeRoom=$("#activeRoom"),activeRoomTitle=$("#ac
 const createRoomForm=$("#createRoomForm"),roomNameInput=$("#roomNameInput"),roomLevelInput=$("#roomLevelInput"),roomCapacityInput=$("#roomCapacityInput"),roomDurationInput=$("#roomDurationInput"),roomEnglishOnlyInput=$("#roomEnglishOnlyInput");
 const roomMessageForm=$("#roomMessageForm"),roomMessage=$("#roomMessage"),leaveRoomBtn=$("#leaveRoom");
 const socialAccessToggle=$("#socialAccessToggle"),blockedList=$("#blockedList"),onlineCount=$("#onlineCount"),communityCloudStatus=$("#communityCloudStatus");
+const mentionBadge=$("#mentionBadge"),mentionCount=$("#mentionCount"),aiPracticeCard=$("#aiPracticeCard"),startAiPractice=$("#startAiPractice"),aiPracticeBox=$("#aiPracticeBox"),aiChat=$("#aiChat"),aiMessageForm=$("#aiMessageForm"),aiMessage=$("#aiMessage"),stopAiPractice=$("#stopAiPractice"),recordAudioBtn=$("#recordAudioBtn"),audioStatus=$("#audioStatus");
 
 const submitReviewBtn = $("#submitReview");
 const reviewResultEl = $("#reviewResult");
@@ -878,7 +906,8 @@ micBtn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecogn
 const SUPABASE_URL='https://xxalgpweuqitztxkwini.supabase.co';
 const SUPABASE_KEY='sb_publishable_AafBNaIq_bfqWSQMQYyTbQ_hu35lcOx';
 const socialSupabase=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-let socialSession=null,roomsChannel=null,messagesChannel=null,forumChannel=null,remoteRooms=[];
+let socialSession=null,roomsChannel=null,messagesChannel=null,forumChannel=null,presenceChannel=null,remoteRooms=[];
+let otherOnlineCount=0,mediaRecorder=null,audioChunks=[],isRecording=false,roomsRefreshTimer=null,roomsReconnectTimer=null;
 async function ensureSocialSession(){
  if(!socialSupabase)throw new Error('Biblioteca Supabase não carregou.');
  if(socialSession)return socialSession;
@@ -912,15 +941,91 @@ function subscribeForumCloud(){
    if(payload.new?.payload){localStorage.setItem(COMMUNITY_KEY,JSON.stringify(normalizeCommunityPayload(payload.new.payload)));renderForum();renderBlocked()}
  }).subscribe();
 }
+function updatePresenceCount(){
+ if(!presenceChannel){onlineCount.textContent='0 online';otherOnlineCount=0;updateAiAvailability();return}
+ const presence=presenceChannel.presenceState();
+ const total=Object.values(presence).reduce((sum,entries)=>sum+(entries?.length||0),0);
+ onlineCount.textContent=`${total} online`;
+ otherOnlineCount=Math.max(0,total-1);
+ updateAiAvailability();
+}
+function updateAiAvailability(){
+ if(!aiPracticeCard)return;
+ aiPracticeCard.classList.toggle('hidden',otherOnlineCount>0||!!activeRoomId);
+}
+function mentionKey(){return 'myteacher_mentions_'+academyCommunityKey()+'_'+(currentUser?.email||'user')}
+function getMentionCount(){return Number(localStorage.getItem(mentionKey())||0)}
+function renderMentionCount(){const n=getMentionCount();mentionCount.textContent=n;mentionBadge.classList.toggle('has-mentions',n>0)}
+function addMention(){localStorage.setItem(mentionKey(),String(getMentionCount()+1));renderMentionCount()}
+function clearMentions(){localStorage.setItem(mentionKey(),'0');renderMentionCount()}
+function isMentionForMe(body){
+ const name=(communityUserName()||'').trim();if(!name)return false;
+ const token='@'+name.toLowerCase();return String(body||'').toLowerCase().includes(token);
+}
+function escapeHtml(text){return String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function formatMessageBody(body){
+ let safe=escapeHtml(body);const name=(communityUserName()||'').trim();
+ if(name){const esc=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');safe=safe.replace(new RegExp('(@'+esc+')','ig'),'<span class="mention-highlight">$1</span>')}
+ return safe;
+}
+async function subscribePresence(){
+ if(!socialSupabase)return;
+ if(presenceChannel){try{await presenceChannel.untrack()}catch{} socialSupabase.removeChannel(presenceChannel)}
+ const session=await ensureSocialSession();
+ const academy=academyCommunityKey();
+ presenceChannel=socialSupabase.channel('presence-'+academy,{config:{presence:{key:session.user.id}}});
+ presenceChannel.on('presence',{event:'sync'},updatePresenceCount);
+ presenceChannel.on('presence',{event:'join'},updatePresenceCount);
+ presenceChannel.on('presence',{event:'leave'},updatePresenceCount);
+ presenceChannel.subscribe(async status=>{
+   if(status==='SUBSCRIBED'){
+     await presenceChannel.track({user_id:session.user.id,name:communityUserName(),academy,online_at:new Date().toISOString()});
+     updatePresenceCount();
+   }
+ });
+}
+async function unsubscribePresence(){
+ if(!presenceChannel)return;
+ try{await presenceChannel.untrack()}catch{}
+ socialSupabase.removeChannel(presenceChannel);
+ presenceChannel=null;
+}
 async function loadRemoteRooms(){
  await ensureSocialSession();
- const {data,error}=await socialSupabase.from('rooms').select('*').eq('academy',academyCommunityKey()).eq('closed',false).gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});
+ const academy=academyCommunityKey();
+ const {data,error}=await socialSupabase.from('rooms').select('*').eq('academy',academy).eq('closed',false).gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false});
  if(error)throw error;
+ // Ignore stale responses if the student changed Academy while the request was in flight.
+ if(academy!==academyCommunityKey())return;
  remoteRooms=data||[];renderRooms();
+ communityCloudStatus.textContent='Online e sincronizado';
+}
+function stopRoomsAutoRefresh(){
+ if(roomsRefreshTimer){clearInterval(roomsRefreshTimer);roomsRefreshTimer=null}
+ if(roomsReconnectTimer){clearTimeout(roomsReconnectTimer);roomsReconnectTimer=null}
+}
+function startRoomsAutoRefresh(){
+ if(roomsRefreshTimer)return;
+ roomsRefreshTimer=setInterval(()=>{
+   if(!communityViewEl.classList.contains('hidden')&&!roomsPanel.classList.contains('hidden'))loadRemoteRooms().catch(showCommunityError);
+ },4000);
+}
+function scheduleRoomsReconnect(){
+ if(roomsReconnectTimer)return;
+ roomsReconnectTimer=setTimeout(()=>{roomsReconnectTimer=null;if(!communityViewEl.classList.contains('hidden'))subscribeRooms()},1800);
 }
 function subscribeRooms(){
  if(roomsChannel)socialSupabase.removeChannel(roomsChannel);
- roomsChannel=socialSupabase.channel('rooms-'+academyCommunityKey()).on('postgres_changes',{event:'*',schema:'public',table:'rooms'},()=>loadRemoteRooms().catch(showCommunityError)).subscribe();
+ const academy=academyCommunityKey();
+ roomsChannel=socialSupabase.channel('rooms-'+academy+'-'+Date.now())
+  .on('postgres_changes',{event:'*',schema:'public',table:'rooms',filter:`academy=eq.${academy}`},()=>loadRemoteRooms().catch(showCommunityError))
+  .subscribe(status=>{
+    if(status==='SUBSCRIBED'){communityCloudStatus.textContent='Online e sincronizado';loadRemoteRooms().catch(showCommunityError)}
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+      communityCloudStatus.textContent='Reconectando salas...';scheduleRoomsReconnect();
+    }
+  });
+ startRoomsAutoRefresh();
 }
 async function loadRemoteMessages(){
  if(!activeRoomId)return;
@@ -931,7 +1036,7 @@ async function loadRemoteMessages(){
 function subscribeMessages(){
  if(messagesChannel)socialSupabase.removeChannel(messagesChannel);
  if(!activeRoomId)return;
- messagesChannel=socialSupabase.channel('messages-'+activeRoomId).on('postgres_changes',{event:'*',schema:'public',table:'room_messages',filter:`room_id=eq.${activeRoomId}`},()=>loadRemoteMessages().catch(showCommunityError)).subscribe();
+ messagesChannel=socialSupabase.channel('messages-'+activeRoomId).on('postgres_changes',{event:'*',schema:'public',table:'room_messages',filter:`room_id=eq.${activeRoomId}`},payload=>{if(payload.eventType==='INSERT'&&payload.new?.author_id!==socialSession?.user?.id&&isMentionForMe(payload.new?.body))addMention();loadRemoteMessages().catch(showCommunityError)}).subscribe();
 }
 function showCommunityError(error){
  console.error(error);communityCloudStatus.textContent='Erro online: '+(error?.message||error);
@@ -969,16 +1074,17 @@ async function openCommunity(){
  communityViewEl.classList.remove('hidden');
  communityTitleEl.textContent=`Comunidade — ${academyInfo().name}`;
  socialAccessToggle.checked=socialAllowed();
- onlineCount.textContent='Conectando...';communityCloudStatus.textContent='Conectando ao Supabase...';
+ onlineCount.textContent='Conectando...';communityCloudStatus.textContent='Conectando ao Supabase...';renderMentionCount();
  showCommunityTab('forum');renderForum();renderBlocked();
  try{
    await ensureSocialSession();
-   communityCloudStatus.textContent='Online e sincronizado';onlineCount.textContent='Comunidade online';
+   communityCloudStatus.textContent='Online e sincronizado';
+   await subscribePresence();
    await pullForumCloud();subscribeForumCloud();
    await loadRemoteRooms();subscribeRooms();
  }catch(e){showCommunityError(e);onlineCount.textContent='Modo local parcial'}
 }
-function closeCommunity(){if(roomsChannel)socialSupabase.removeChannel(roomsChannel);if(messagesChannel)socialSupabase.removeChannel(messagesChannel);if(forumChannel)socialSupabase.removeChannel(forumChannel);roomsChannel=messagesChannel=forumChannel=null;communityViewEl.classList.add('hidden');teacherAppEl.classList.remove('hidden')}
+function closeCommunity(){stopRoomsAutoRefresh();if(roomsChannel)socialSupabase.removeChannel(roomsChannel);if(messagesChannel)socialSupabase.removeChannel(messagesChannel);if(forumChannel)socialSupabase.removeChannel(forumChannel);unsubscribePresence();roomsChannel=messagesChannel=forumChannel=null;communityViewEl.classList.add('hidden');teacherAppEl.classList.remove('hidden')}
 function showCommunityTab(tab){
  const map={forum:[forumPanel,forumTab],rooms:[roomsPanel,roomsTab],safety:[safetyPanel,safetyTab]};
  [forumPanel,roomsPanel,safetyPanel].forEach(x=>x.classList.add('hidden'));
@@ -1138,24 +1244,71 @@ createRoomForm.onsubmit=async e=>{
   const session=await ensureSocialSession();
   if(await roomsCreatedToday()>=2){communityCloudStatus.textContent='Limite de duas salas por dia atingido.';return}
   const duration=Number(roomDurationInput.value);
-  const {error}=await socialSupabase.from('rooms').insert({academy:academyCommunityKey(),name,level:roomLevelInput.value,capacity:Number(roomCapacityInput.value),english_only:roomEnglishOnlyInput.checked,host_id:session.user.id,host_name:communityUserName(),expires_at:new Date(Date.now()+duration*60000).toISOString(),closed:false});
+  const academy=academyCommunityKey();
+  const {data:created,error}=await socialSupabase.from('rooms').insert({academy,name,level:roomLevelInput.value,capacity:Number(roomCapacityInput.value),english_only:roomEnglishOnlyInput.checked,host_id:session.user.id,host_name:communityUserName(),expires_at:new Date(Date.now()+duration*60000).toISOString(),closed:false}).select('id,academy,name,created_at').single();
   if(error)throw error;
-  roomNameInput.value='';roomEnglishOnlyInput.checked=false;communityCloudStatus.textContent='Sala criada com sucesso.';await loadRemoteRooms();
+  if(!created?.id)throw new Error('A sala não foi confirmada pelo servidor.');
+  roomNameInput.value='';roomEnglishOnlyInput.checked=false;communityCloudStatus.textContent='Sala criada e confirmada no servidor.';await loadRemoteRooms();
  }catch(error){showCommunityError(error)}
 };
 async function enterRoom(id){
  activeRoomId=id;roomList.classList.add('hidden');activeRoom.classList.remove('hidden');
- activeRoomTitle.textContent=remoteRooms.find(r=>r.id===id)?.name||'Sala';
+ activeRoomTitle.textContent=remoteRooms.find(r=>r.id===id)?.name||'Sala';updateAiAvailability();clearMentions();
  try{await loadRemoteMessages();subscribeMessages()}catch(e){showCommunityError(e)}
 }
-function leaveRoom(){if(messagesChannel)socialSupabase.removeChannel(messagesChannel);messagesChannel=null;activeRoomId=null;activeRoom.classList.add('hidden');roomList.classList.remove('hidden')}
+function leaveRoom(){if(messagesChannel)socialSupabase.removeChannel(messagesChannel);messagesChannel=null;activeRoomId=null;activeRoom.classList.add('hidden');roomList.classList.remove('hidden');updateAiAvailability()}
+function scrollRoomToLatest(){
+ requestAnimationFrame(()=>{roomMessages.scrollTo({top:roomMessages.scrollHeight,behavior:'smooth'})});
+}
 function renderRemoteMessages(msgs){
  const blocked=blockedUsers();const room=remoteRooms.find(r=>r.id===activeRoomId);const isHost=room?.host_id===socialSession?.user?.id;
  const visible=msgs.filter(m=>!blocked.includes(m.author_name));
  roomMessages.innerHTML=visible.length?'':'<div class="supervisor-empty">Seja o primeiro a conversar nesta sala.</div>';
- visible.forEach(m=>{const c=document.createElement('div');c.className='message-card';c.innerHTML=`<div class="message-meta">${m.author_name} · ${new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div><div>${m.body}</div><div class="message-actions"><button data-report-message="${m.id}">Denunciar</button>${isHost&&m.author_id!==socialSession?.user?.id?`<button data-remove-message="${m.id}">Remover</button>`:''}</div>`;roomMessages.appendChild(c)});
+ visible.forEach(m=>{const c=document.createElement('div');c.className='message-card';const content=m.audio_path?`<div class="audio-message" data-audio-path="${escapeHtml(m.audio_path)}">🔊 Carregando áudio...</div>`:`<div>${formatMessageBody(m.body)}</div>`;c.innerHTML=`<div class="message-meta">${escapeHtml(m.author_name)} · ${new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>${content}<div class="message-actions"><button data-report-message="${m.id}">Denunciar</button>${isHost&&m.author_id!==socialSession?.user?.id?`<button data-remove-message="${m.id}">Remover</button>`:''}</div>`;roomMessages.appendChild(c)});
+ roomMessages.querySelectorAll('[data-audio-path]').forEach(async el=>{try{const {data,error}=await socialSupabase.storage.from('chat-audio').createSignedUrl(el.dataset.audioPath,3600);if(error)throw error;el.innerHTML=`<audio controls preload="metadata" src="${data.signedUrl}"></audio>`}catch(e){el.textContent='Áudio indisponível';console.warn(e)}});
  roomMessages.querySelectorAll('[data-report-message]').forEach(b=>b.onclick=()=>reportContent('message',b.dataset.reportMessage));
  roomMessages.querySelectorAll('[data-remove-message]').forEach(b=>b.onclick=async()=>{const {error}=await socialSupabase.from('room_messages').delete().eq('id',b.dataset.removeMessage);if(error)showCommunityError(error);else loadRemoteMessages()});
+ scrollRoomToLatest();
+}
+function aiLevel(){return state?.level||'beginner'}
+function aiOpening(){
+ const map={pre_beginner:'Hi! I am Alex. What is your name?',beginner:'Hi! I am Alex. How are you today?',intermediate:'Hey! I am Alex. What did you do today?',advanced:'Hi! I am Alex. What topic would you enjoy discussing today?'};return map[aiLevel()]||map.beginner;
+}
+function aiReply(text){
+ const t=String(text||'').toLowerCase(),level=aiLevel();
+ if(level==='pre_beginner'){
+  if(/my name is|i am/.test(t))return 'Nice to meet you! Where are you from?';
+  if(/brazil|rio|são paulo|sao paulo/.test(t))return 'Great! Do you like your city?';
+  return ['Good! Can you tell me more?','Nice! What do you like?','Okay! And you?'][Math.floor(Math.random()*3)];
+ }
+ if(level==='beginner'){
+  if(/work|job/.test(t))return 'Interesting! What do you usually do at work?';
+  if(/like|love/.test(t))return 'Nice! Why do you like it?';
+  return ['I see. What do you usually do on weekends?','That sounds good. Can you tell me one more thing?','Cool! What about your family or friends?'][Math.floor(Math.random()*3)];
+ }
+ if(level==='intermediate'){
+  if(/because/.test(t))return 'That makes sense. Has your opinion always been the same?';
+  if(/travel|trip/.test(t))return 'Nice choice. What was the most memorable part of that trip?';
+  return ['Interesting. What happened next?','I understand. What would you do differently next time?','That is a good point. Why is that important to you?'][Math.floor(Math.random()*3)];
+ }
+ return ['That is an interesting perspective. What evidence or experience shaped that view?','I can see both sides. What would be the strongest argument against your position?','Let us go deeper: how do you think this could change over the next few years?'][Math.floor(Math.random()*3)];
+}
+function addAiBubble(text,who){const d=document.createElement('div');d.className='ai-bubble '+(who==='me'?'me':'ai');d.textContent=text;aiChat.appendChild(d);requestAnimationFrame(()=>aiChat.scrollTop=aiChat.scrollHeight)}
+function beginAiPractice(){aiPracticeBox.classList.remove('hidden');startAiPractice.classList.add('hidden');aiChat.innerHTML='';addAiBubble(aiOpening(),'ai');aiMessage.focus()}
+function endAiPractice(){aiPracticeBox.classList.add('hidden');startAiPractice.classList.remove('hidden');aiChat.innerHTML='';aiMessage.value=''}
+async function toggleAudioRecording(){
+ if(isRecording){mediaRecorder?.stop();return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){audioStatus.textContent='Gravação não suportada neste navegador.';return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];
+  mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};
+  mediaRecorder.onstop=async()=>{isRecording=false;recordAudioBtn.classList.remove('recording');recordAudioBtn.textContent='🎤 Gravar áudio';stream.getTracks().forEach(t=>t.stop());const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'});if(blob.size<500){audioStatus.textContent='Áudio muito curto.';return}await uploadRoomAudio(blob)};
+  mediaRecorder.start();isRecording=true;recordAudioBtn.classList.add('recording');recordAudioBtn.textContent='⏹️ Parar e enviar';audioStatus.textContent='Gravando...';
+ }catch(e){audioStatus.textContent='Não foi possível acessar o microfone.';console.warn(e)}
+}
+async function uploadRoomAudio(blob){
+ if(!activeRoomId)return;audioStatus.textContent='Enviando áudio...';
+ try{const session=await ensureSocialSession();const ext=(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');const path=`${session.user.id}/${activeRoomId}/${crypto.randomUUID?.()||Date.now()}.${ext}`;const {error:upErr}=await socialSupabase.storage.from('chat-audio').upload(path,blob,{contentType:blob.type||'audio/webm',upsert:false});if(upErr)throw upErr;const {error}=await socialSupabase.from('room_messages').insert({room_id:activeRoomId,author_id:session.user.id,author_name:communityUserName(),body:'[Áudio]',audio_path:path});if(error)throw error;audioStatus.textContent='Áudio enviado.';await loadRemoteMessages();setTimeout(()=>{if(audioStatus.textContent==='Áudio enviado.')audioStatus.textContent=''},1800)}catch(e){audioStatus.textContent='Erro ao enviar áudio. Execute o SQL da v5 no Supabase.';showCommunityError(e)}
 }
 postForm.onsubmit=e=>{
  e.preventDefault();const title=postTitle.value.trim(),body=postBody.value.trim();
@@ -1173,10 +1326,18 @@ roomMessageForm.onsubmit=async e=>{
   if(error)throw error;roomMessage.value='';await loadRemoteMessages();
  }catch(error){showCommunityError(error)}
 };
+mentionBadge.onclick=clearMentions;
+startAiPractice.onclick=beginAiPractice;stopAiPractice.onclick=endAiPractice;
+aiMessageForm.onsubmit=e=>{e.preventDefault();const text=aiMessage.value.trim();if(!text)return;addAiBubble(text,'me');aiMessage.value='';setTimeout(()=>addAiBubble(aiReply(text),'ai'),350)};
+recordAudioBtn.onclick=toggleAudioRecording;
 communityBtn.onclick=openCommunity;closeCommunityBtn.onclick=closeCommunity;
-forumTab.onclick=()=>showCommunityTab('forum');roomsTab.onclick=()=>{showCommunityTab('rooms');loadRemoteRooms().catch(showCommunityError)};safetyTab.onclick=()=>showCommunityTab('safety');
+forumTab.onclick=()=>showCommunityTab('forum');roomsTab.onclick=()=>{showCommunityTab('rooms');startRoomsAutoRefresh();loadRemoteRooms().catch(showCommunityError)};safetyTab.onclick=()=>showCommunityTab('safety');
 leaveRoomBtn.onclick=leaveRoom;
 socialAccessToggle.onchange=()=>setSocialAllowed(socialAccessToggle.checked);
+
+window.addEventListener('focus',()=>{if(!communityViewEl.classList.contains('hidden'))loadRemoteRooms().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!communityViewEl.classList.contains('hidden')){loadRemoteRooms().catch(()=>{});if(!roomsChannel)subscribeRooms()}});
+window.addEventListener('online',()=>{if(!communityViewEl.classList.contains('hidden')){loadRemoteRooms().catch(()=>{});subscribeRooms()}});
 
 focusTaskBtn.onclick=keepCurrentTaskVisible;changeAcademyBtn.onclick=()=>{
  if('speechSynthesis' in window)window.speechSynthesis.cancel();
